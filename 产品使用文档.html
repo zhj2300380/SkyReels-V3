@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyReels-V3 Web 管理控制界面 使用文档 - 北京晋商网络技术有限公司</title>
+<style>
+  /* ========== 基础变量 ========== */
+  :root {
+    --p0: #dc2626;
+    --p0-bg: #fef2f2;
+    --p1: #ea580c;
+    --p1-bg: #fff7ed;
+    --p2: #ca8a04;
+    --p2-bg: #fefce8;
+    --p3: #2563eb;
+    --p3-bg: #eff6ff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --accent: #0f172a;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --role-user: #7c3aed;
+    --role-user-bg: #f5f3ff;
+    --role-admin: #0891b2;
+    --role-admin-bg: #ecfeff;
+    --role-dev: #d97706;
+    --role-dev-bg: #fffbeb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+  /* ========== 公司页眉 ========== */
+  .company-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: white;
+    padding: 12px 0;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .company-header .company-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .company-header .doc-info { font-size: 12px; opacity: 0.8; }
+  .company-header .doc-info span { margin: 0 8px; }
+
+  /* ========== 封面 ========== */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f766e 100%);
+    color: white;
+    padding: 80px 40px;
+    text-align: center;
+    border-radius: 0 0 16px 16px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .cover h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; position: relative; }
+  .cover .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 30px; position: relative; }
+  .cover-meta {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; position: relative;
+  }
+  .cover-meta span {
+    background: rgba(255,255,255,0.12);
+    padding: 8px 20px; border-radius: 8px; font-size: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .cover-product-icon {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    position: relative;
+  }
+
+  /* ========== 文档信息表 ========== */
+  .doc-info-table {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 40px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .doc-info-table table { margin: 0; }
+  .doc-info-table td { padding: 8px 14px; border-bottom: 1px solid #f1f5f9; }
+  .doc-info-table td:first-child { color: var(--text-secondary); font-size: 13px; width: 120px; }
+  .doc-info-table td:last-child { font-weight: 600; font-size: 14px; }
+
+  /* ========== Section 通用 ========== */
+  .section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .section h2 {
+    font-size: 22px; font-weight: 700; margin-bottom: 24px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; margin: 24px 0 12px; color: var(--accent);
+  }
+  .section h4 {
+    font-size: 15px; font-weight: 600; margin: 18px 0 8px; color: var(--text-secondary);
+  }
+
+  /* ========== 目录 ========== */
+  .toc {
+    background: var(--white); border-radius: 12px; padding: 32px 40px;
+    margin-bottom: 24px; border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .toc h2 { font-size: 18px; margin-bottom: 16px; border: none; padding: 0; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: #2563eb; text-decoration: none; font-size: 15px; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .toc-sub { padding-left: 20px; font-size: 14px; color: var(--text-secondary); }
+  .toc .toc-sub a { font-size: 14px; }
+
+  /* ========== 角色标签 ========== */
+  .role-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .role-user { background: var(--role-user); color: white; }
+  .role-admin { background: var(--role-admin); color: white; }
+  .role-dev { background: var(--role-dev); color: white; }
+
+  .role-section {
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+    border-left: 4px solid;
+  }
+  .role-section-user { background: var(--role-user-bg); border-color: var(--role-user); }
+  .role-section-admin { background: var(--role-admin-bg); border-color: var(--role-admin); }
+  .role-section-dev { background: var(--role-dev-bg); border-color: var(--role-dev); }
+  .role-section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .role-section-header h4 { margin: 0; }
+
+  /* ========== 截图区 ========== */
+  .screenshot-area {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+    position: relative;
+  }
+  .screenshot-area img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .screenshot-placeholder {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .screenshot-placeholder .icon { font-size: 48px; margin-bottom: 8px; opacity: 0.4; }
+  .screenshot-caption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* ========== 步骤引导 ========== */
+  .step-guide {
+    position: relative;
+    padding-left: 48px;
+    margin: 20px 0;
+  }
+  .step-guide::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--p3), var(--success));
+  }
+  .step-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .step-item:last-child { margin-bottom: 0; }
+  .step-number {
+    position: absolute;
+    left: -48px;
+    top: 20px;
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--p3), #3b82f6);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    border: 3px solid var(--white);
+  }
+  .step-item h4 {
+    margin-top: 0;
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .step-item p { font-size: 14px; color: var(--text-secondary); }
+  .step-item .step-action {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: var(--p3-bg);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--p3);
+    font-weight: 600;
+  }
+  .step-item .step-result {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: var(--success-bg);
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  /* ========== FAQ ========== */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .faq-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .faq-question {
+    padding: 16px 20px;
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .faq-question:hover { background: #f8fafc; }
+  .faq-question .faq-icon {
+    width: 28px; height: 28px;
+    background: var(--p3-bg);
+    color: var(--p3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 600px;
+    padding: 0 20px 16px 60px;
+  }
+
+  /* ========== 代码块 ========== */
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  pre code { font-family: 'Fira Code', 'Consolas', monospace; }
+  .kw { color: #c084fc; }
+  .str { color: #86efac; }
+  .cm { color: #64748b; }
+  .fn { color: #67e8f9; }
+  .num { color: #fbbf24; }
+
+  .api-endpoint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+  .api-get { background: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0; }
+  .api-post { background: #dbeafe; color: #2563eb; border: 1px solid #93c5fd; }
+  .api-put { background: #fef3c7; color: #d97706; border: 1px solid #fcd34d; }
+  .api-delete { background: #fecaca; color: #dc2626; border: 1px solid #fca5a5; }
+
+  /* ========== 表格 ========== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  tr:hover { background: #f8fafc; }
+
+  /* ========== 信息框 ========== */
+  .info-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .info-box.warn { background: #fff7ed; border-color: #fed7aa; }
+  .info-box.danger { background: #fef2f2; border-color: #fecaca; }
+  .info-box.success { background: #f0fdf4; border-color: #bbf7d0; }
+  .info-box strong { display: block; margin-bottom: 4px; }
+
+  kbd {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    box-shadow: 0 1px 0 #cbd5e1;
+  }
+
+  /* ========== 功能卡片网格 ========== */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .feature-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .feature-card .feature-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .feature-card h4 { margin: 0 0 8px; font-size: 15px; }
+  .feature-card p { font-size: 13px; color: var(--text-secondary); margin: 0; }
+
+  /* ========== 水印 ========== */
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 80px;
+    color: rgba(15, 23, 42, 0.03);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+    font-weight: 900;
+    letter-spacing: 20px;
+  }
+
+  /* ========== 页脚 ========== */
+  .footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media print {
+    body { background: white; }
+    .section, .toc { box-shadow: none; border: 1px solid #ddd; }
+    .cover { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .faq-answer { max-height: none !important; padding: 0 20px 16px 60px !important; }
+    .screenshot-placeholder { border: 2px dashed #ccc; }
+    .step-guide::before { background: #94a3b8 !important; }
+    .step-number { background: #64748b !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="watermark">北京晋商网络技术有限公司</div>
+
+<div class="container">
+
+<!-- 公司页眉 -->
+<div class="company-header">
+  <div class="company-name">北京晋商网络技术有限公司</div>
+  <div class="doc-info">
+    <span>文档编号：DOC-SKYREELS-V3-20260613</span>
+    <span>版本：v2.0</span>
+  </div>
+</div>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="cover-product-icon">🎬</div>
+  <h1>SkyReels-V3 Web 管理控制界面 使用文档</h1>
+  <p class="subtitle">多模态视频生成平台 — 参考图生成视频 / 视频扩展 / 数字人说话</p>
+  <div class="cover-meta">
+    <span>产品版本：v2.0</span>
+    <span>文档日期：2026-06-13</span>
+    <span>适用对象：视频创作者 / 系统管理员 / 开发者</span>
+    <span>系统要求：NVIDIA GPU + CUDA 12.8</span>
+  </div>
+  <div style="margin-top: 30px; position: relative;">
+    <span style="background: rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 8px; font-size: 15px; font-weight: 600;">编制单位：北京晋商网络技术有限公司</span>
+  </div>
+</div>
+
+<!-- 文档信息表 -->
+<div class="doc-info-table">
+  <table>
+    <tr><td>产品名称</td><td>SkyReels-V3 Web 管理控制界面</td></tr>
+    <tr><td>产品版本</td><td>v2.0 (Gradio 6.x 单显卡优化版)</td></tr>
+    <tr><td>文档编号</td><td>DOC-SKYREELS-V3-20260613</td></tr>
+    <tr><td>文档日期</td><td>2026-06-13</td></tr>
+    <tr><td>编制单位</td><td>北京晋商网络技术有限公司</td></tr>
+    <tr><td>编制人</td><td>AI 研发团队</td></tr>
+    <tr><td>适用对象</td><td>视频创作者、内容运营、系统管理员、开发者</td></tr>
+    <tr><td>访问地址</td><td>http://localhost:7860</td></tr>
+    <tr><td>技术支持</td><td>GitHub: <a href="https://github.com/zhj2300380/SkyReels-V3" target="_blank" style="color:#2563eb;">zhj2300380/SkyReels-V3</a></td></tr>
+  </table>
+</div>
+
+<!-- 目录 -->
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#overview">产品概述</a>
+      <ol class="toc-sub">
+        <li><a href="#overview-intro">产品简介</a></li>
+        <li><a href="#overview-features">核心功能</a></li>
+        <li><a href="#overview-roles">角色说明</a></li>
+        <li><a href="#overview-env">环境要求</a></li>
+      </ol>
+    </li>
+    <li><a href="#quick-start">快速开始</a>
+      <ol class="toc-sub">
+        <li><a href="#quick-install">安装与启动</a></li>
+        <li><a href="#quick-port">启动端口设置</a></li>
+        <li><a href="#quick-overview">界面概览</a></li>
+      </ol>
+    </li>
+    <li><a href="#user-manual">最终用户操作手册</a>
+      <ol class="toc-sub">
+        <li><a href="#user-ref2video">参考图生成视频</a></li>
+        <li><a href="#user-single-shot">单镜头视频扩展</a></li>
+        <li><a href="#user-shot-switch">镜头切换扩展</a></li>
+        <li><a href="#user-avatar">数字人说话视频</a></li>
+        <li><a href="#user-output">输出文件管理</a></li>
+      </ol>
+    </li>
+    <li><a href="#admin-guide">管理员配置指南</a>
+      <ol class="toc-sub">
+        <li><a href="#admin-gpu">GPU 与性能配置</a></li>
+        <li><a href="#admin-model">模型路径管理</a></li>
+        <li><a href="#admin-log">日志与监控</a></li>
+      </ol>
+    </li>
+    <li><a href="#api-docs">开发者参考</a>
+      <ol class="toc-sub">
+        <li><a href="#api-params">参数说明</a></li>
+        <li><a href="#api-cli">命令行接口</a></li>
+      </ol>
+    </li>
+    <li><a href="#faq">常见问题 FAQ</a></li>
+    <li><a href="#support">技术支持</a></li>
+  </ol>
+</div>
+
+<!-- 一、产品概述 -->
+<div class="section" id="overview">
+  <h2>一、产品概述</h2>
+
+  <h3 id="overview-intro">1.1 产品简介</h3>
+  <p>SkyReels-V3 Web 管理控制界面是一个基于 Gradio 6.x 构建的可视化视频生成平台，底层采用 SkyReels-V3 多模态扩散模型（19B 参数），支持从参考图生成视频、视频无缝扩展、电影级镜头切换以及数字人说话视频四大核心能力。</p>
+  <p>平台面向视频创作者、内容运营人员和 AI 应用开发者，提供直观的 Web 操作界面，无需编写代码即可完成高质量视频生成任务。v2.0 版本进行了单显卡优化，支持实时日志和生成进度可视化。</p>
+
+  <div class="info-box">
+    <strong>💡 文档说明</strong>
+    本文档面向三类读者：<span class="role-tag role-user">最终用户</span> 了解日常视频生成操作，<span class="role-tag role-admin">系统管理员</span> 了解 GPU 配置和性能调优，<span class="role-tag role-dev">开发者</span> 了解参数接口和命令行调用。请根据角色跳转到对应章节。
+  </div>
+
+  <h3 id="overview-features">1.2 核心功能</h3>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🖼️</div>
+      <h4>参考图生成视频</h4>
+      <p>输入 1-4 张参考图（人物、物体、背景），结合文字提示词生成连贯视频，支持 5-30 秒时长，720P/540P/480P 分辨率。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎬</div>
+      <h4>单镜头视频扩展</h4>
+      <p>将现有视频无缝延长 5-30 秒，保持运动连贯性和场景一致性，适合视频续拍和场景延伸。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎥</div>
+      <h4>镜头切换扩展</h4>
+      <p>支持电影级转场效果：推近、拉远、正反打、多视角、空镜头，时长 2-5 秒，适合影视制作。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗣️</div>
+      <h4>数字人说话视频</h4>
+      <p>输入人物肖像和驱动音频，生成逼真的说话视频，支持多语言，最长 200 秒，自动合并音频。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h4>实时日志系统</h4>
+      <p>后台线程轮询 + tqdm 进度拦截，每 5% 更新一次进度百分比，终端同步输出，生成过程全程可见。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h4>单显卡优化</h4>
+      <p>支持模型卸载 (Offload) 和低显存模式 (FP8 量化)，适配 24GB-32GB 显存显卡，多 GPU 可选。</p>
+    </div>
+  </div>
+
+  <h3 id="overview-roles">1.3 角色说明</h3>
+  <table>
+    <tr><th>角色</th><th>标识</th><th>权限范围</th><th>典型用户</th></tr>
+    <tr>
+      <td><span class="role-tag role-user">最终用户</span></td>
+      <td>操作账号</td>
+      <td>使用 Web 界面进行视频生成任务，上传素材、调整参数、查看结果</td>
+      <td>视频创作者、内容运营、设计师</td>
+    </tr>
+    <tr>
+      <td><span class="role-tag role-admin">管理员</span></td>
+      <td>管理账号</td>
+      <td>配置 GPU 资源、管理模型路径、调整性能参数、监控系统状态</td>
+      <td>系统运维、AI 平台管理员</td>
+    </tr>
+    <tr>
+      <td><span class="role-tag role-dev">开发者</span></td>
+      <td>开发账号</td>
+      <td>通过命令行接口调用 Pipeline、自定义参数、集成到外部系统</td>
+      <td>AI 工程师、全栈开发者</td>
+    </tr>
+  </table>
+
+  <h3 id="overview-env">1.4 环境要求</h3>
+  <table>
+    <tr><th>组件</th><th>最低配置</th><th>推荐配置</th><th>说明</th></tr>
+    <tr><td>GPU</td><td>NVIDIA RTX 3090 (24GB)</td><td>NVIDIA RTX 5090 D (32GB)</td><td>必须支持 CUDA</td></tr>
+    <tr><td>CUDA</td><td>12.1</td><td>12.8</td><td>GPU 加速必需</td></tr>
+    <tr><td>Python</td><td>3.10</td><td>3.12.3</td><td>必须使用项目虚拟环境</td></tr>
+    <tr><td>PyTorch</td><td>2.0</td><td>2.8.0+cu128</td><td>深度学习框架</td></tr>
+    <tr><td>diffusers</td><td>0.30.0</td><td>0.34.0</td><td>扩散模型库</td></tr>
+    <tr><td>Gradio</td><td>4.0</td><td>6.17.3</td><td>Web 界面框架</td></tr>
+    <tr><td>ffmpeg</td><td>4.2</td><td>6.0+</td><td>视频编码和音频合并</td></tr>
+    <tr><td>内存</td><td>32GB</td><td>64GB+</td><td>模型加载需要较大内存</td></tr>
+    <tr><td>存储</td><td>180GB SSD</td><td>200GB+ NVMe</td><td>模型文件约 164GB</td></tr>
+  </table>
+</div>
+
+<!-- 二、快速开始 -->
+<div class="section" id="quick-start">
+  <h2>二、快速开始</h2>
+
+  <h3 id="quick-install">2.1 安装与启动</h3>
+
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>激活虚拟环境</h4>
+      <p>项目使用独立的 Python 虚拟环境，所有命令必须在此环境中执行。</p>
+      <pre><code><span class="cm"># 激活虚拟环境</span>
+<span class="kw">source</span> /mnt/g/AI/SkyReels-V3/venv/bin/activate
+
+<span class="cm"># 或使用绝对路径（不激活环境）</span>
+/mnt/g/AI/SkyReels-V3/venv/bin/python app.py</code></pre>
+      <span class="step-action">🖱️ 操作：在终端执行上述命令</span>
+      <span class="step-result">✅ 结果：终端提示符前出现 (venv)</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>启动 Web 服务</h4>
+      <p>进入项目目录并启动应用。</p>
+      <pre><code><span class="kw">cd</span> /mnt/g/AI/SkyReels-V3
+python app.py</code></pre>
+      <span class="step-action">🖱️ 操作：执行 python app.py</span>
+      <span class="step-result">✅ 结果：终端显示 "Running on http://0.0.0.0:7860"</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>访问 Web 界面</h4>
+      <p>在浏览器中打开以下地址：</p>
+      <p><strong>http://localhost:7860</strong></p>
+      <span class="step-action">🖱️ 操作：浏览器访问 http://localhost:7860</span>
+      <span class="step-result">✅ 结果：显示 SkyReels-V3 视频生成平台首页</span>
+    </div>
+  </div>
+
+  <div class="info-box warn">
+    <strong>⚠️ 首次启动注意</strong>
+    首次启动会自动下载模型文件（约 164GB），请确保磁盘空间充足且网络连接正常。模型下载完成后会自动缓存，后续启动无需重复下载。
+  </div>
+
+  <div class="screenshot-area">
+    <div class="screenshot-placeholder">
+      <div class="icon">📷</div>
+      <div>截图占位区 — 系统启动成功页面</div>
+      <div style="font-size:12px; margin-top:4px; opacity:0.6;">建议尺寸：1000×600px，格式 PNG</div>
+    </div>
+    <div class="screenshot-caption">图 2-1：SkyReels-V3 Web 界面首页</div>
+  </div>
+
+  <h3 id="quick-port">2.2 启动端口设置</h3>
+  <p>系统默认使用 <code>7860</code> 端口启动 Web 服务。如需自定义端口，可在启动命令后直接传入端口号参数。</p>
+
+  <h4>启动方式</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>默认端口启动</h4>
+      <p>不传参数时，默认使用 7860 端口。</p>
+      <pre><code><span class="cm"># 默认端口 7860</span>
+python app.py
+
+<span class="cm"># 终端输出：</span>
+<span class="cm"># Running on http://0.0.0.0:7860</span></code></pre>
+      <span class="step-action">🖱️ 操作：执行 python app.py</span>
+      <span class="step-result">✅ 结果：服务运行在 http://localhost:7860</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>自定义端口启动</h4>
+      <p>在命令后传入端口号即可使用指定端口。</p>
+      <pre><code><span class="cm"># 使用 7861 端口</span>
+python app.py <span class="num">7861</span>
+
+<span class="cm"># 使用 8080 端口</span>
+python app.py <span class="num">8080</span>
+
+<span class="cm"># 终端输出：</span>
+<span class="cm"># Running on http://0.0.0.0:7861</span></code></pre>
+      <span class="step-action">🖱️ 操作：执行 python app.py &lt;端口号&gt;</span>
+      <span class="step-result">✅ 结果：服务运行在指定端口</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>查看帮助信息</h4>
+      <p>使用 <code>--help</code> 参数查看完整的命令行说明。</p>
+      <pre><code>python app.py <span class="num">--help</span>
+
+<span class="cm"># 输出：</span>
+<span class="cm"># usage: app.py [-h] [port]</span>
+<span class="cm"># SkyReels-V3 Web 管理控制界面</span>
+<span class="cm">#</span>
+<span class="cm"># positional arguments:</span>
+<span class="cm">#   port        Web 服务端口号 (默认: 7860)</span>
+<span class="cm">#</span>
+<span class="cm"># options:</span>
+<span class="cm">#   -h, --help  show this help message and exit</span></code></pre>
+      <span class="step-action">🖱️ 操作：执行 python app.py --help</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 多实例部署</strong>
+    通过指定不同端口，可以在同一台服务器上同时运行多个 SkyReels-V3 实例，分别绑定不同的 GPU。例如：<code>python app.py 7860</code> 使用 GPU 0，<code>python app.py 7861</code> 使用 GPU 1。
+  </div>
+
+  <div class="info-box warn">
+    <strong>⚠️ 端口冲突</strong>
+    如果指定端口已被占用，服务将启动失败。请确保所选端口未被其他程序使用。可通过 <code>netstat -tlnp | grep &lt;端口号&gt;</code> 检查端口占用情况。
+  </div>
+
+  <h3 id="quick-overview">2.3 界面概览</h3>
+  <p>界面采用左右分栏布局，左侧为控制面板，右侧为输出区域。</p>
+
+  <table>
+    <tr><th>区域</th><th>位置</th><th>功能说明</th></tr>
+    <tr><td>标题区</td><td>顶部居中</td><td>产品名称、副标题、GPU 检测信息</td></tr>
+    <tr><td>控制面板</td><td>左侧</td><td>任务类型选择、显卡选择、通用参数、性能选项、任务输入、高级选项、生成按钮</td></tr>
+    <tr><td>输出区域</td><td>右侧</td><td>视频播放器、状态消息、实时运行日志、耗时统计、输出路径</td></tr>
+    <tr><td>页脚</td><td>底部</td><td>版权信息、GitHub 链接</td></tr>
+  </table>
+
+  <div class="screenshot-area">
+    <div class="screenshot-placeholder">
+      <div class="icon">📷</div>
+      <div>截图占位区 — 系统主界面布局</div>
+    </div>
+    <div class="screenshot-caption">图 2-2：界面布局示意（左侧控制面板 / 右侧输出区域）</div>
+  </div>
+</div>
+
+<!-- 三、最终用户操作手册 -->
+<div class="section" id="user-manual">
+  <h2>三、最终用户操作手册 <span class="role-tag role-user" style="margin-left:8px;">最终用户</span></h2>
+
+  <div class="role-section role-section-user">
+    <div class="role-section-header">
+      <span class="role-tag role-user">最终用户</span>
+      <h4>本章节面向日常使用系统进行视频生成的用户</h4>
+    </div>
+    <p>以下介绍四种视频生成任务类型的详细操作方法。</p>
+  </div>
+
+  <!-- ===== 参考图生成视频 ===== -->
+  <h3 id="user-ref2video">3.1 🖼️ 参考图生成视频</h3>
+  <p>输入 1-4 张参考图（人物肖像、物体、背景图片），结合文字提示词生成连贯视频。适合角色设计、产品展示、场景构建等场景。</p>
+
+  <h4>操作步骤</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>选择任务类型</h4>
+      <p>在左侧控制面板的任务类型单选按钮中，选择「🖼️ 参考图生成视频」。</p>
+      <span class="step-action">🖱️ 操作：点击「🖼️ 参考图生成视频」单选按钮</span>
+      <span class="step-result">✅ 结果：任务描述区更新，参考图输入区域显示</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>上传参考图</h4>
+      <p>上传 1-4 张参考图，支持 PNG、JPG、JPEG 格式。可通过文件上传或 URL 输入两种方式。</p>
+      <span class="step-action">🖱️ 操作：点击「上传参考图」按钮选择文件，或在 URL 输入框中粘贴图片链接</span>
+      <span class="step-result">✅ 结果：参考图预览显示在上传区域</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>填写提示词</h4>
+      <p>在「文字提示词」输入框中描述你想要的视频内容。系统会自动填充默认提示词，可在此基础上修改。</p>
+      <span class="step-action">🖱️ 操作：编辑提示词文本框</span>
+      <p><strong>提示词示例：</strong></p>
+      <ul style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+        <li>"一个年轻人在公园里散步，阳光明媚，树叶随风摇曳"</li>
+        <li>"产品展示镜头，缓慢旋转，突出产品细节和质感"</li>
+        <li>"城市夜景延时摄影，车流如织，霓虹闪烁"</li>
+      </ul>
+    </div>
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <h4>设置参数</h4>
+      <p>调整视频时长（5-30 秒，步长 5 秒）和输出分辨率（720P/540P/480P）。</p>
+      <span class="step-action">🖱️ 操作：拖动时长滑块，选择分辨率下拉菜单</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <h4>开始生成</h4>
+      <p>确认参数无误后，点击「🚀 开始生成」按钮。</p>
+      <span class="step-action">🖱️ 操作：点击「🚀 开始生成」按钮</span>
+      <span class="step-result">✅ 结果：右侧实时日志开始滚动，显示生成进度</span>
+    </div>
+  </div>
+
+  <div class="screenshot-area">
+    <div class="screenshot-placeholder">
+      <div class="icon">📷</div>
+      <div>截图占位区 — 参考图生成视频操作界面</div>
+    </div>
+    <div class="screenshot-caption">图 3-1：参考图生成视频任务配置界面</div>
+  </div>
+
+  <h4>参考图建议</h4>
+  <table>
+    <tr><th>类型</th><th>要求</th><th>示例</th></tr>
+    <tr><td>人物肖像</td><td>清晰正面照，光线均匀，面部完整</td><td>证件照、头像照</td></tr>
+    <tr><td>物体图片</td><td>主体突出，背景简洁，分辨率 ≥ 720P</td><td>产品白底图</td></tr>
+    <tr><td>背景图片</td><td>场景完整，构图合理，无明显畸变</td><td>风景照、室内场景</td></tr>
+  </table>
+
+  <!-- ===== 单镜头视频扩展 ===== -->
+  <h3 id="user-single-shot">3.2 🎬 单镜头视频扩展</h3>
+  <p>将现有视频无缝延长，保持运动连贯性和场景一致性。支持 5-30 秒扩展，适合视频续拍和场景延伸。</p>
+
+  <h4>操作步骤</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>选择任务类型</h4>
+      <p>选择「🎬 单镜头视频扩展」。</p>
+      <span class="step-action">🖱️ 操作：点击「🎬 单镜头视频扩展」单选按钮</span>
+      <span class="step-result">✅ 结果：视频输入区域显示，时长范围变为 5-30 秒</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>上传输入视频</h4>
+      <p>上传要扩展的视频文件（MP4 格式）或输入视频 URL。</p>
+      <span class="step-action">🖱️ 操作：点击视频上传区域或粘贴 URL</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>填写延续提示词</h4>
+      <p>描述视频延续的内容和方向。</p>
+      <span class="step-action">🖱️ 操作：编辑提示词文本框</span>
+      <p><strong>提示词示例：</strong></p>
+      <ul style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+        <li>"延续当前场景，保持人物动作和环境的自然连贯"</li>
+        <li>"镜头继续向前移动，展示更多背景细节"</li>
+      </ul>
+    </div>
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <h4>设置扩展时长</h4>
+      <p>拖动时长滑块选择扩展秒数（5/10/15/20/25/30 秒）。</p>
+      <span class="step-action">🖱️ 操作：拖动时长滑块</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <h4>开始生成</h4>
+      <p>点击「🚀 开始生成」按钮。</p>
+      <span class="step-action">🖱️ 操作：点击生成按钮</span>
+      <span class="step-result">✅ 结果：右侧显示生成进度和最终视频</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 输入视频要求</strong>
+    格式：MP4 | 时长：建议 5-15 秒 | 分辨率：720P 或以下 | 帧率：24-30 FPS
+  </div>
+
+  <!-- ===== 镜头切换扩展 ===== -->
+  <h3 id="user-shot-switch">3.3 🎥 镜头切换扩展</h3>
+  <p>支持电影级转场效果，时长 2-5 秒。适合影视制作、短视频创作。</p>
+
+  <h4>支持的转场类型</h4>
+  <table>
+    <tr><th>转场类型</th><th>提示词标记</th><th>效果描述</th></tr>
+    <tr><td>推近</td><td><code>[ZOOM_IN_CUT]</code></td><td>镜头推近，聚焦主体</td></tr>
+    <tr><td>拉远</td><td><code>[ZOOM_OUT_CUT]</code></td><td>镜头拉远，展示全景</td></tr>
+    <tr><td>正反打</td><td><code>[REVERSE_SHOT]</code></td><td>切换视角，对话场景</td></tr>
+    <tr><td>多视角</td><td><code>[MULTI_ANGLE]</code></td><td>多角度展示同一场景</td></tr>
+    <tr><td>空镜头</td><td><code>[EMPTY_SHOT]</code></td><td>环境空镜，无主体</td></tr>
+  </table>
+
+  <h4>操作步骤</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>选择任务类型</h4>
+      <p>选择「🎥 镜头切换扩展」。</p>
+      <span class="step-action">🖱️ 操作：点击「🎥 镜头切换扩展」单选按钮</span>
+      <span class="step-result">✅ 结果：视频输入区域显示，时长范围变为 2-5 秒（步长 1 秒）</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>上传输入视频</h4>
+      <p>上传作为转场起点的视频文件。</p>
+      <span class="step-action">🖱️ 操作：上传 MP4 视频文件</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>填写转场提示词</h4>
+      <p>在提示词中包含转场标记，描述转场效果。</p>
+      <span class="step-action">🖱️ 操作：编辑提示词文本框</span>
+      <p><strong>提示词示例：</strong></p>
+      <ul style="margin-left:20px;font-size:14px;color:var(--text-secondary);">
+        <li><code>[ZOOM_IN_CUT]</code> 镜头推近，聚焦到人物面部特写，保持场景氛围一致</li>
+        <li><code>[REVERSE_SHOT]</code> 切换到对面视角，展示另一个人物的反应</li>
+        <li><code>[EMPTY_SHOT]</code> 切换到城市全景空镜，夕阳西下</li>
+      </ul>
+    </div>
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <h4>开始生成</h4>
+      <p>点击「🚀 开始生成」按钮。</p>
+      <span class="step-action">🖱️ 操作：点击生成按钮</span>
+      <span class="step-result">✅ 结果：生成带转场效果的视频</span>
+    </div>
+  </div>
+
+  <!-- ===== 数字人说话视频 ===== -->
+  <h3 id="user-avatar">3.4 🗣️ 数字人说话视频</h3>
+  <p>输入人物肖像和驱动音频，生成逼真的说话视频，支持多语言，最长 200 秒。适合虚拟主播、教育培训、客服演示。</p>
+
+  <h4>操作步骤</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>选择任务类型</h4>
+      <p>选择「🗣️ 数字人说话视频」。</p>
+      <span class="step-action">🖱️ 操作：点击「🗣️ 数字人说话视频」单选按钮</span>
+      <span class="step-result">✅ 结果：数字人输入区域显示，包含肖像上传、音频上传和高级参数</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>上传人物肖像</h4>
+      <p>上传正面清晰的人物肖像图片，要求面部完整、光线均匀。</p>
+      <span class="step-action">🖱️ 操作：点击「人物肖像图片」上传区域</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <h4>上传驱动音频</h4>
+      <p>上传人声音频文件（WAV/MP3 格式），要求人声清晰、背景噪音小。</p>
+      <span class="step-action">🖱️ 操作：点击「驱动音频」上传区域</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <h4>调整高级参数（可选）</h4>
+      <p>根据需求调整数字人生成参数。</p>
+      <span class="step-action">🖱️ 操作：调整以下滑块参数</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <h4>开始生成</h4>
+      <p>点击「🚀 开始生成」按钮。</p>
+      <span class="step-action">🖱️ 操作：点击生成按钮</span>
+      <span class="step-result">✅ 结果：生成带音频的数字人说话视频</span>
+    </div>
+  </div>
+
+  <h4>数字人生成参数详解</h4>
+  <table>
+    <tr><th>参数</th><th>范围</th><th>默认值</th><th>说明</th><th>建议</th></tr>
+    <tr><td>采样步数</td><td>1-10</td><td>4</td><td>扩散模型采样步数，越高质量越好但越慢</td><td>预览用 1-3，平衡用 4-6，高质量用 7-10</td></tr>
+    <tr><td>输出帧率</td><td>15-30 FPS</td><td>25</td><td>视频输出帧率</td><td>数字人推荐 25fps</td></tr>
+    <tr><td>文本引导强度</td><td>0.1-5.0</td><td>1.0</td><td>控制提示词对生成结果的影响力</td><td>增强控制用 1.5-2.0</td></tr>
+    <tr><td>音频引导强度</td><td>0.1-5.0</td><td>1.0</td><td>控制口型与音频的同步精度</td><td>口型不准时提高到 2.0-3.0</td></tr>
+  </table>
+
+  <div class="info-box warn">
+    <strong>⚠️ 数字人分辨率限制</strong>
+    数字人任务只支持 480P 和 720P 两种分辨率。选择 540P 时会自动映射为 480P，日志中会有提示。
+  </div>
+
+  <div class="screenshot-area">
+    <div class="screenshot-placeholder">
+      <div class="icon">📷</div>
+      <div>截图占位区 — 数字人说话视频操作界面</div>
+    </div>
+    <div class="screenshot-caption">图 3-4：数字人说话视频任务配置界面</div>
+  </div>
+
+  <!-- ===== 输出文件管理 ===== -->
+  <h3 id="user-output">3.5 输出文件管理</h3>
+
+  <h4>目录结构</h4>
+  <pre><code>result/
+├── reference_to_video/          # 参考图生成视频结果
+│   ├── 42_2026-06-13_14-30-01.mp4
+│   └── 12345_2026-06-13_15-20-30.mp4
+├── single_shot_extension/       # 单镜头扩展结果
+├── shot_switching_extension/    # 镜头切换结果
+└── talking_avatar/              # 数字人结果
+    ├── 42_2026-06-13_16-00-00.mp4
+    └── 42_2026-06-13_16-00-00_with_audio.mp4</code></pre>
+
+  <h4>文件命名规则</h4>
+  <p><code>{种子值}_{日期}_{时间}.mp4</code></p>
+  <p>示例：<code>42_2026-06-13_14-30-01.mp4</code></p>
+
+  <h4>输出格式</h4>
+  <table>
+    <tr><th>属性</th><th>值</th><th>说明</th></tr>
+    <tr><td>视频格式</td><td>MP4 (H.264)</td><td>通用格式，兼容性好</td></tr>
+    <tr><td>质量参数</td><td>8/10</td><td>平衡文件大小和画质</td></tr>
+    <tr><td>帧率</td><td>24 FPS</td><td>非数字人任务固定 24fps</td></tr>
+    <tr><td>数字人帧率</td><td>25 FPS</td><td>数字人任务可自定义 15-30fps</td></tr>
+    <tr><td>分辨率</td><td>720P/540P/480P</td><td>根据设置</td></tr>
+  </table>
+
+  <div class="info-box">
+    <strong>💡 数字人音频合并</strong>
+    数字人任务生成后会通过 ffmpeg 自动合并音频，输出文件名为 <code>{种子}_{时间}_with_audio.mp4</code>，原始无音视频自动删除。
+  </div>
+</div>
+
+<!-- 四、管理员配置指南 -->
+<div class="section" id="admin-guide">
+  <h2>四、管理员配置指南 <span class="role-tag role-admin" style="margin-left:8px;">管理员</span></h2>
+
+  <div class="role-section role-section-admin">
+    <div class="role-section-header">
+      <span class="role-tag role-admin">管理员</span>
+      <h4>本章节面向系统管理员，介绍 GPU 配置、性能调优和模型管理</h4>
+    </div>
+    <p>以下介绍系统后台各管理模块的配置方法。</p>
+  </div>
+
+  <!-- ===== GPU 与性能配置 ===== -->
+  <h3 id="admin-gpu">4.1 GPU 与性能配置</h3>
+  <p>系统启动时自动检测可用 GPU，管理员可通过 Web 界面选择运行显卡和性能模式。</p>
+
+  <h4>GPU 选择</h4>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>查看 GPU 信息</h4>
+      <p>页面顶部绿色信息栏显示检测到的 GPU 数量和详细信息。</p>
+      <span class="step-action">🖱️ 操作：查看页面顶部 GPU 信息栏</span>
+      <p>示例显示：<code>GPU 0: NVIDIA GeForce RTX 5090 D (31.8GB)</code></p>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>选择运行显卡</h4>
+      <p>在左侧控制面板的「显卡选择」下拉菜单中选择目标 GPU。</p>
+      <span class="step-action">🖱️ 操作：点击下拉菜单选择 GPU</span>
+      <span class="step-result">✅ 结果：后续生成任务将使用选定的 GPU</span>
+    </div>
+  </div>
+
+  <h4>性能模式配置</h4>
+  <table>
+    <tr><th>选项</th><th>说明</th><th>适用场景</th><th>默认值</th></tr>
+    <tr><td>模型卸载 (Offload)</td><td>将模型层在 CPU 和 GPU 间动态切换，降低显存占用</td><td>显存 ≥ 32GB 时建议关闭以提速</td><td>关闭</td></tr>
+    <tr><td>低显存模式 (Low VRAM)</td><td>使用 FP8 量化加载模型，大幅降低显存需求</td><td>显存 &lt; 24GB 时建议启用</td><td>关闭</td></tr>
+  </table>
+
+  <div class="info-box warn">
+    <strong>⚠️ 性能模式注意事项</strong>
+    Offload 和 Low VRAM 会显著增加生成时间。32GB 显存显卡建议两个选项都关闭以获得最佳性能。
+  </div>
+
+  <!-- ===== 模型路径管理 ===== -->
+  <h3 id="admin-model">4.2 模型路径管理</h3>
+  <p>系统使用相对路径管理模型，基于 <code>app.py</code> 所在目录解析。</p>
+
+  <h4>默认模型路径</h4>
+  <table>
+    <tr><th>任务</th><th>相对路径</th><th>说明</th></tr>
+    <tr><td>参考图生成视频</td><td><code>models/SkyReels-V3-Reference2Video</code></td><td>主生成模型</td></tr>
+    <tr><td>视频扩展</td><td><code>models/SkyReels-V3-Video-Extension</code></td><td>单镜头 + 镜头切换共用</td></tr>
+    <tr><td>数字人说话</td><td><code>models/SkyReels-V3-TalkingAvatar</code></td><td>19B 参数数字人模型</td></tr>
+  </table>
+
+  <h4>自定义模型路径</h4>
+  <p>在高级选项面板中，可指定自定义模型路径或 HuggingFace 模型 ID。</p>
+  <div class="step-guide">
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <h4>展开高级选项</h4>
+      <p>点击左侧控制面板底部的「🔧 高级选项」折叠面板。</p>
+      <span class="step-action">🖱️ 操作：点击「🔧 高级选项」</span>
+    </div>
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <h4>输入自定义路径</h4>
+      <p>在「自定义模型路径」输入框中填写本地路径或 HuggingFace 模型 ID。</p>
+      <span class="step-action">🖱️ 操作：输入路径，如 /path/to/model 或 zhj2300380/SkyReels-V3</span>
+      <span class="step-result">✅ 结果：系统将使用指定模型而非默认模型</span>
+    </div>
+  </div>
+
+  <!-- ===== 日志与监控 ===== -->
+  <h3 id="admin-log">4.3 日志与监控</h3>
+
+  <h4>实时日志系统</h4>
+  <p>v2.0 版本升级了实时日志系统，支持以下功能：</p>
+  <table>
+    <tr><th>功能</th><th>说明</th><th>技术实现</th></tr>
+    <tr><td>logging 捕获</td><td>捕获 Pipeline 内部的 logging.info() 输出</td><td>自定义 logging.Handler + 线程安全队列</td></tr>
+    <tr><td>tqdm 进度拦截</td><td>拦截扩散模型生成进度，每 5% 记录一次</td><td>TqdmProgressLogger 子类 + 模块 patch</td></tr>
+    <tr><td>后台轮询</td><td>生成期间每 1 秒更新一次 UI</td><td>后台线程 + Generator yield</td></tr>
+    <tr><td>终端同步</td><td>日志同时输出到终端，方便调试</td><td>gen_logger.add() 双重输出</td></tr>
+  </table>
+
+  <h4>日志格式示例</h4>
+  <pre><code>[14:30:01] 🚀 开始任务: 参考图生成视频
+[14:30:01] 📦 加载模型: /path/to/models/SkyReels-V3-Reference2Video
+[14:30:01] 🎲 随机种子: 42
+[14:30:01] 🖥️  使用 GPU: cuda:0 (NVIDIA GeForce RTX 5090 D)
+[14:30:01] 💾 GPU 显存: 31.8GB
+[14:30:01] ⚙️  Offload: False | Low VRAM: False
+[14:30:15] 📦 正在加载 Pipeline...
+[14:30:20] ⚙️  正在生成视频...
+[14:30:25] 🔄 denoising: 5% (1/20)
+[14:30:40] 🔄 denoising: 10% (2/20)
+...
+[14:45:00] 🔄 denoising: 100% (20/20)
+[14:45:01] 💾 保存视频到: result/reference_to_video/42_2026-06-13_14-30-01.mp4
+[14:45:03] ✅ 生成完成！耗时: 15分2秒</code></pre>
+
+  <h4>错误日志</h4>
+  <p>生成失败时，日志会显示完整的错误信息和 traceback，方便排查问题。</p>
+  <pre><code>[14:50:00] ❌ 生成失败: CUDA out of memory. Tried to allocate 2.00 GiB...
+[14:50:00] Traceback (most recent call last):
+  File "app.py", line XXX, in run_generation_generator
+    ...
+[14:50:00] ❌ 生成失败: CUDA out of memory...</code></pre>
+</div>
+
+<!-- 五、开发者参考 -->
+<div class="section" id="api-docs">
+  <h2>五、开发者参考 <span class="role-tag role-dev" style="margin-left:8px;">开发者</span></h2>
+
+  <div class="role-section role-section-dev">
+    <div class="role-section-header">
+      <span class="role-tag role-dev">开发者</span>
+      <h4>本章节面向开发者，介绍参数接口和命令行调用方法</h4>
+    </div>
+    <p>以下介绍系统提供的参数接口和命令行调用方式。</p>
+  </div>
+
+  <h3 id="api-params">5.1 参数说明</h3>
+
+  <h4>核心生成函数签名</h4>
+  <pre><code><span class="kw">def</span> <span class="fn">run_generation_generator</span>(
+    task_type: <span class="fn">str</span>,              <span class="cm"># 任务类型</span>
+    prompt: <span class="fn">str</span>,                 <span class="cm"># 文字提示词</span>
+    duration: <span class="fn">int</span>,               <span class="cm"># 视频时长(秒)</span>
+    resolution: <span class="fn">str</span>,             <span class="cm"># 分辨率: 720P/540P/480P</span>
+    seed: <span class="fn">int</span>,                   <span class="cm"># 随机种子</span>
+    use_offload: <span class="fn">bool</span>,           <span class="cm"># 模型卸载</span>
+    use_low_vram: <span class="fn">bool</span>,          <span class="cm"># 低显存模式</span>
+    gpu_id: <span class="fn">int</span>,                 <span class="cm"># GPU ID</span>
+    input_video=<span class="kw">None</span>,            <span class="cm"># 输入视频路径</span>
+    ref_imgs=<span class="kw">None</span>,              <span class="cm"># 参考图列表</span>
+    input_image=<span class="kw">None</span>,           <span class="cm"># 数字人肖像</span>
+    input_audio=<span class="kw">None</span>,           <span class="cm"># 数字人音频</span>
+    model_id_override=<span class="kw">None</span>,     <span class="cm"># 自定义模型路径</span>
+    sampling_steps=<span class="num">4</span>,           <span class="cm"># 采样步数(仅数字人)</span>
+    text_guide_scale=<span class="num">1.0</span>,       <span class="cm"># 文本引导强度(仅数字人)</span>
+    audio_guide_scale=<span class="num">1.0</span>,      <span class="cm"># 音频引导强度(仅数字人)</span>
+    negative_prompt=<span class="str">""</span>,         <span class="cm"># 负向提示词</span>
+    output_fps=<span class="num">24</span>,              <span class="cm"># 输出帧率</span>
+)</code></pre>
+
+  <h4>任务类型枚举</h4>
+  <table>
+    <tr><th>值</th><th>说明</th><th>对应 Pipeline</th></tr>
+    <tr><td><code>single_shot_extension</code></td><td>单镜头视频扩展</td><td>SingleShotExtensionPipeline</td></tr>
+    <tr><td><code>shot_switching_extension</code></td><td>镜头切换扩展</td><td>ShotSwitchingExtensionPipeline</td></tr>
+    <tr><td><code>reference_to_video</code></td><td>参考图生成视频</td><td>ReferenceToVideoPipeline</td></tr>
+    <tr><td><code>talking_avatar</code></td><td>数字人说话视频</td><td>TalkingAvatarPipeline</td></tr>
+  </table>
+
+  <h4>返回值格式</h4>
+  <p>Generator 每次 yield 返回 5 元组：</p>
+  <pre><code>(video_path, status_msg, elapsed, output_path, logs)
+<span class="cm"># 类型:</span>
+(<span class="fn">str</span>|<span class="kw">None</span>, <span class="fn">str</span>|<span class="kw">None</span>, <span class="fn">str</span>, <span class="fn">str</span>, <span class="fn">str</span>)</code></pre>
+
+  <h3 id="api-cli">5.2 命令行接口</h3>
+
+  <h4>使用 generate_video.py</h4>
+  <pre><code><span class="cm"># 命令行推理入口</span>
+<span class="kw">cd</span> /mnt/g/AI/SkyReels-V3
+source venv/bin/activate
+
+<span class="cm"># 参考图生成视频</span>
+python generate_video.py \
+  --task reference_to_video \
+  --ref_imgs img1.png img2.png \
+  --prompt <span class="str">"一个人在公园散步"</span> \
+  --duration <span class="num">5</span> \
+  --resolution <span class="num">720P</span> \
+  --seed <span class="num">42</span>
+
+<span class="cm"># 单镜头视频扩展</span>
+python generate_video.py \
+  --task single_shot_extension \
+  --input_video input.mp4 \
+  --prompt <span class="str">"延续当前场景"</span> \
+  --duration <span class="num">10</span></code></pre>
+
+  <h4>Python API 调用示例</h4>
+  <pre><code><span class="kw">from</span> skyreels_v3.pipelines <span class="kw">import</span> ReferenceToVideoPipeline
+<span class="kw">from</span> diffusers.utils <span class="kw">import</span> load_image
+
+<span class="cm"># 初始化 Pipeline</span>
+pipe = ReferenceToVideoPipeline(
+    model_path=<span class="str">"models/SkyReels-V3-Reference2Video"</span>,
+    device=<span class="str">"cuda:0"</span>,
+    use_usp=<span class="kw">False</span>,
+    offload=<span class="kw">False</span>,
+    low_vram=<span class="kw">False</span>,
+)
+
+<span class="cm"># 加载参考图</span>
+ref_images = [load_image(<span class="str">"ref.png"</span>)]
+
+<span class="cm"># 生成视频</span>
+video = pipe.generate_video(
+    ref_images=ref_images,
+    prompt=<span class="str">"一个人在公园散步"</span>,
+    duration=<span class="num">5</span>,
+    seed=<span class="num">42</span>,
+    resolution=<span class="str">"720P"</span>,
+)</code></pre>
+
+  <h4>错误码</h4>
+  <table>
+    <tr><th>错误类型</th><th>说明</th><th>处理方式</th></tr>
+    <tr><td><code>ValueError</code></td><td>参数校验失败（如缺少输入文件）</td><td>检查必填参数</td></tr>
+    <tr><td><code>RuntimeError</code></td><td>CUDA 显存不足或计算错误</td><td>启用 Low VRAM 或降低分辨率</td></tr>
+    <tr><td><code>FileNotFoundError</code></td><td>模型文件或输入文件不存在</td><td>检查文件路径</td></tr>
+    <tr><td><code>subprocess.CalledProcessError</code></td><td>ffmpeg 音频合并失败</td><td>检查 ffmpeg 安装</td></tr>
+  </table>
+</div>
+
+<!-- 六、常见问题 FAQ -->
+<div class="section" id="faq">
+  <h2>六、常见问题 FAQ</h2>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>生成速度慢怎么办？</span>
+    </div>
+    <div class="faq-answer">
+      <p>可按以下顺序优化：</p>
+      <ol style="margin-left:20px;">
+        <li>降低分辨率（720P → 480P 可提速约 40%）</li>
+        <li>减少采样步数（数字人任务从 4 降到 2-3）</li>
+        <li>关闭模型卸载（32GB+ 显存时 Offload 会拖慢速度）</li>
+        <li>检查 GPU 利用率：<code>nvidia-smi</code> 确认 GPU 满载运行</li>
+        <li>关闭其他占用 GPU 的程序</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>遇到 "CUDA out of memory" 报错？</span>
+    </div>
+    <div class="faq-answer">
+      <p>显存不足的解决方案：</p>
+      <ol style="margin-left:20px;">
+        <li>启用「低显存模式 (Low VRAM)」— FP8 量化可节省约 50% 显存</li>
+        <li>启用「模型卸载 (Offload)」— 动态切换 CPU/GPU</li>
+        <li>降低输出分辨率（720P → 480P）</li>
+        <li>关闭浏览器其他标签页释放系统内存</li>
+        <li>重启服务释放残留显存</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>数字人口型不同步怎么办？</span>
+    </div>
+    <div class="faq-answer">
+      <p>口型同步问题的排查步骤：</p>
+      <ol style="margin-left:20px;">
+        <li>提高「音频引导强度」参数（1.0 → 2.0-3.0）</li>
+        <li>使用清晰的人声音频，避免背景噪音</li>
+        <li>增加采样步数（4 → 6-8）</li>
+        <li>确保肖像图片面部清晰、正面、光线均匀</li>
+        <li>检查音频格式是否为 WAV/MP3</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>如何复现之前的生成结果？</span>
+    </div>
+    <div class="faq-answer">
+      <p>复现步骤：</p>
+      <ol style="margin-left:20px;">
+        <li>记录生成时的随机种子值（日志中显示）</li>
+        <li>使用完全相同的输入文件（参考图/视频/音频）</li>
+        <li>保持所有参数一致（时长、分辨率、采样步数等）</li>
+        <li>使用相同的模型版本</li>
+      </ol>
+      <p><strong>注意：</strong>模型更新后，即使参数完全相同，结果也可能有细微差异。</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>实时日志不更新，卡住了怎么办？</span>
+    </div>
+    <div class="faq-answer">
+      <p>v2.0 版本已修复此问题。如果仍遇到：</p>
+      <ol style="margin-left:20px;">
+        <li>查看终端是否有 tqdm 进度条在更新（说明正在生成）</li>
+        <li>检查 GPU 利用率：<code>nvidia-smi</code> 确认 GPU 在工作</li>
+        <li>模型加载阶段可能较长（首次 5-10 分钟），请耐心等待</li>
+        <li>如果确实卡死，刷新页面重启服务</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>支持哪些浏览器？</span>
+    </div>
+    <div class="faq-answer">
+      <p>推荐浏览器：</p>
+      <ul style="margin-left:20px;">
+        <li>Chrome 90+（推荐）</li>
+        <li>Edge 90+</li>
+        <li>Firefox 88+</li>
+        <li>Safari 14+</li>
+      </ul>
+      <p>注意：部分旧版浏览器可能不支持视频播放器的 MP4 格式。</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>远程访问如何配置？</span>
+    </div>
+    <div class="faq-answer">
+      <p>服务默认监听 <code>0.0.0.0:7860</code>，支持远程访问：</p>
+      <ol style="margin-left:20px;">
+        <li>确保服务器防火墙开放 7860 端口</li>
+        <li>在浏览器中访问 <code>http://&lt;服务器IP&gt;:7860</code></li>
+        <li>如需 HTTPS，可配置 Nginx 反向代理</li>
+      </ol>
+      <pre><code><span class="cm"># Nginx 反向代理示例</span>
+server {
+    listen 443 ssl;
+    server_name your-domain.com;
+    location / {
+        proxy_pass http://localhost:7860;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span class="faq-icon">+</span>
+      <span>视频质量不佳如何优化？</span>
+    </div>
+    <div class="faq-answer">
+      <p>提升视频质量的建议：</p>
+      <ol style="margin-left:20px;">
+        <li><strong>优化提示词</strong>：详细描述场景、动作、氛围、光线</li>
+        <li><strong>使用高质量输入</strong>：参考图/视频分辨率 ≥ 720P</li>
+        <li><strong>调整随机种子</strong>：不同种子产生不同风格，多尝试几次</li>
+        <li><strong>增加采样步数</strong>：数字人任务 4 → 8 可显著提升质量</li>
+        <li><strong>使用负向提示词</strong>：排除不想要的元素</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- 七、技术支持 -->
+<div class="section" id="support">
+  <h2>七、技术支持</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🐙</div>
+      <h4>GitHub 仓库</h4>
+      <p><a href="https://github.com/zhj2300380/SkyReels-V3" target="_blank" style="color:#2563eb;">zhj2300380/SkyReels-V3</a><br><span style="font-size:12px;color:var(--text-secondary)">提交 Issue 跟踪问题</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📧</div>
+      <h4>邮件支持</h4>
+      <p>联系编制单位技术支持<br><span style="font-size:12px;color:var(--text-secondary)">24小时内回复</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <h4>开发文档</h4>
+      <p>项目内 DEVELOPMENT_DOCS.md<br><span style="font-size:12px;color:var(--text-secondary)">详细架构和开发指南</span></p>
+    </div>
+  </div>
+
+  <div class="info-box success">
+    <strong>✅ 服务承诺</strong>
+    技术问题通过 GitHub Issue 提交，工作日 24 小时内响应。紧急问题请联系编制单位技术支持团队。
+  </div>
+
+  <h3>更新日志</h3>
+  <table>
+    <tr><th>版本</th><th>日期</th><th>更新内容</th></tr>
+    <tr><td>v2.0</td><td>2026-06-13</td><td>实时日志系统升级（tqdm 进度拦截 + 后台轮询）、添加版权页脚链接</td></tr>
+    <tr><td>v1.1</td><td>2026-06-12</td><td>flash-attn API 兼容性修复、app.py 路径相对化</td></tr>
+    <tr><td>v1.0</td><td>2026-06</td><td>初始版本发布，支持四种任务类型、单显卡优化、基础日志系统</td></tr>
+  </table>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  <div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+    <p style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">北京晋商网络技术有限公司</p>
+    <p style="font-size: 13px; color: #64748b;">
+      本文档由北京晋商网络技术有限公司编制，版权归北京晋商网络技术有限公司所有。<br>
+      文档内容随产品版本更新可能发生变化，请以最新版本为准。<br>
+      底层模型来源于 <a href="https://github.com/zhj2300380/SkyReels-V3" target="_blank" style="color:#2563eb;">SkyReels-V3</a> 开源项目。
+    </p>
+  </div>
+  <p style="font-size: 12px; color: #94a3b8;">
+    文档编号：DOC-SKYREELS-V3-20260613 | 产品版本 v2.0 | 文档日期：2026-06-13<br>
+    编制单位：北京晋商网络技术有限公司<br>
+    文档生成时间：<span id="genTime"></span>
+  </p>
+</div>
+
+</div>
+<script>
+document.getElementById('genTime').textContent = new Date().toLocaleString('zh-CN');
+</script>
+</body>
+</html>
