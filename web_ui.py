@@ -2050,15 +2050,14 @@ def create_interface():
             }
             return prompts.get(task_key, "")
 
-        def get_categorized_prompt_choices(task_key):
-            """根据任务类型返回带分类标签的提示词选择列表"""
+        def update_prompt_template_dropdown(task_key):
+            """根据任务类型返回 gr.Dropdown.update() 对象，动态更新提示词模板选项"""
             templates = PROMPT_TEMPLATES.get(task_key, [])
             choices = ["自定义"]
 
             # 数字人模板按角色数量分类
             if task_key == "talking_avatar":
                 choices.append("--- 单人模式 ---")
-                # 前 22 个是单人模板
                 for t in templates[:22]:
                     choices.append(t)
                 choices.append("--- 双人对话 ---")
@@ -2110,11 +2109,10 @@ def create_interface():
                 for t in templates[10:]:
                     choices.append(t)
 
-            return choices
+            return gr.Dropdown(choices=choices, value="自定义")
 
-        def get_negative_prompt_choices(task_key):
-            """返回负向提示词选择列表"""
-            neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(task_key, [])
+        def update_negative_prompt_dropdown(task_key):
+            """返回 gr.Dropdown.update() 对象，动态更新负向提示词选项"""
             choices = ["自定义", "使用底层默认"]
             if task_key == "talking_avatar":
                 choices.append("底层默认 (from talking_avatar_19B.py)")
@@ -2128,7 +2126,7 @@ def create_interface():
                 choices.append("场景连续性负向")
                 choices.append("运动/过渡负向")
                 choices.append("一致性负向")
-            return choices
+            return gr.Dropdown(choices=choices, value="自定义")
 
         def apply_prompt_template(template, task_key):
             if template == "自定义" or template.startswith("--- "):
@@ -2386,11 +2384,11 @@ def create_interface():
         task_type.change(fn=update_visibility, inputs=[task_type, num_characters],
                         outputs=[video_input_section, ref_img_section, avatar_section, duration])
         task_type.change(fn=set_default_prompt, inputs=[task_type], outputs=[prompt])
-        # 任务切换时动态更新提示词模板选项
-        task_type.change(fn=lambda tk: get_categorized_prompt_choices(task_map.get(tk, "reference_to_video")),
+        # 任务切换时动态更新提示词模板选项 (返回 gr.Dropdown 对象)
+        task_type.change(fn=lambda tk: update_prompt_template_dropdown(task_map.get(tk, "reference_to_video")),
                         inputs=[task_type], outputs=[prompt_template])
-        # 任务切换时动态更新负向提示词模板选项
-        task_type.change(fn=lambda tk: get_negative_prompt_choices(task_map.get(tk, "reference_to_video")),
+        # 任务切换时动态更新负向提示词模板选项 (返回 gr.Dropdown 对象)
+        task_type.change(fn=lambda tk: update_negative_prompt_dropdown(task_map.get(tk, "reference_to_video")),
                         inputs=[task_type], outputs=[negative_prompt_template])
         num_characters.change(fn=update_avatar_visibility, inputs=[num_characters],
                              outputs=[avatar_section])
@@ -2432,10 +2430,10 @@ def create_interface():
         # 初始化
         demo.load(fn=update_task_info, inputs=[task_type], outputs=[task_desc])
         demo.load(fn=update_history, outputs=[history_list])
-        # 初始化提示词模板下拉框
-        demo.load(fn=lambda tk: get_categorized_prompt_choices(task_map.get(tk, "reference_to_video")),
+        # 初始化提示词模板下拉框 (返回 gr.Dropdown 对象)
+        demo.load(fn=lambda tk: update_prompt_template_dropdown(task_map.get(tk, "reference_to_video")),
                  inputs=[task_type], outputs=[prompt_template])
-        demo.load(fn=lambda tk: get_negative_prompt_choices(task_map.get(tk, "reference_to_video")),
+        demo.load(fn=lambda tk: update_negative_prompt_dropdown(task_map.get(tk, "reference_to_video")),
                  inputs=[task_type], outputs=[negative_prompt_template])
 
         # 页脚
