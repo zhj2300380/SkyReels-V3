@@ -212,32 +212,184 @@ TASK_INFO = {
     },
 }
 
-# 提示词模板
+# ============================================================
+# 提示词模板 — 从底层代码和官方示例中整理扩充
+# ============================================================
+# 来源:
+#   - generate_video.py 默认提示词
+#   - talking_avatar_19B.py sample_neg_prompt (负向提示词)
+#   - talking_avatar_pipeline.py connection_prompt 用法
+#   - shot_switching_extension_pipeline.py 镜头前缀定义
+#   - app.py / web_ui.py 已有模板
+# ============================================================
+
 PROMPT_TEMPLATES = {
     "reference_to_video": [
+        # --- 人物场景 ---
         "描述场景中的动作和氛围，保持参考图中人物/物体的一致性。",
         "一个年轻人在公园里散步，阳光明媚，树叶随风摇曳。",
+        "人物缓慢转身，微笑看向镜头，自然光，浅景深。",
+        "一位女士在咖啡馆里翻阅杂志，窗外阳光洒入，氛围宁静。",
+        "运动员在操场上奔跑，慢动作，肌肉线条清晰，动态模糊背景。",
+        "舞蹈家在舞台上旋转，灯光跟随动作变化，电影质感。",
+        # --- 产品展示 ---
         "产品展示镜头，缓慢旋转，突出产品细节和质感。",
+        "产品 360 度展示，柔和光线，白色背景，商业摄影风格。",
+        "特写镜头缓慢推进，展示产品材质纹理和工艺细节。",
+        "产品在自然环境中使用，生活方式场景，温暖色调。",
+        # --- 风景/城市 ---
         "城市夜景延时摄影，车流如织，霓虹闪烁。",
+        "日出时分的山间风景，云雾缭绕，光线逐渐变亮。",
+        "海边日落，海浪轻拍沙滩，天空渐变色彩。",
+        "森林小径，阳光透过树叶洒下光斑，微风轻拂。",
+        # --- 电影/艺术 ---
         "电影质感，慢动作，浅景深，自然光。",
+        "赛博朋克风格，霓虹灯光，雨夜街道，反射倒影。",
+        "复古胶片质感，暖色调，颗粒感，20世纪60年代风格。",
+        "极简主义构图，大面积留白，单一主体突出。",
     ],
     "single_shot_extension": [
+        # --- 自然延续 ---
         "延续当前场景，保持人物动作和环境的自然连贯。",
         "镜头继续向前移动，展示更多背景细节。",
         "保持当前节奏，场景自然过渡。",
+        # --- 动作推进 ---
+        "人物继续行走，逐渐加快步伐，表情变得急切。",
+        "动作逐渐展开，从静止到运动，过渡自然流畅。",
+        "场景中的角色开始互动，对话自然，表情生动。",
+        # --- 氛围变化 ---
+        "光线逐渐变暗，从白天过渡到黄昏，色调变暖。",
+        "天气开始变化，云层聚集，光线变得柔和。",
+        "场景氛围从安静逐渐变得活跃，背景人物增多。",
+        # --- 镜头运动 ---
+        "镜头缓慢上摇，从地面逐渐展示到天空全景。",
+        "镜头跟随人物移动，保持中景距离，背景自然虚化。",
+        "缓慢推近镜头，逐渐聚焦到关键细节上。",
     ],
     "shot_switching_extension": [
+        # --- 官方 5 种镜头前缀 ---
         "[ZOOM_IN_CUT] 镜头推近，聚焦到人物面部特写，保持场景氛围一致。",
         "[ZOOM_OUT_CUT] 镜头拉远，展示全景环境。",
         "[REVERSE_SHOT] 切换到对面视角，展示另一个人物的反应。",
         "[MULTI_ANGLE] 多角度展示同一场景。",
         "[EMPTY_SHOT] 切换到环境空镜。",
+        # --- 推近变体 ---
+        "[ZOOM_IN_CUT] 缓慢推近到产品细节，展示纹理和工艺。",
+        "[ZOOM_IN_CUT] 推近到食物特写，蒸汽升腾，色彩鲜艳。",
+        "[ZOOM_IN_CUT] 推近到自然景观细节，花朵绽放，露珠闪烁。",
+        # --- 拉远变体 ---
+        "[ZOOM_OUT_CUT] 从人物特写拉远到城市全景，展现宏大场景。",
+        "[ZOOM_OUT_CUT] 从室内拉远到建筑外观，展示整体环境。",
+        # --- 正反打变体 ---
+        "[REVERSE_SHOT] 切换到听众视角，展示观众的反应和表情。",
+        "[REVERSE_SHOT] 切换到面试官视角，营造对话张力。",
     ],
     "talking_avatar": [
+        # ============================================================
+        # 单人模式 — 从底层 connection_prompt 和官方示例整理
+        # 底层默认: "a person is talking"
+        # ============================================================
+        # --- 商务/专业 ---
         "A person is speaking confidently. Use a static shot.",
         "A professional presenter talking to the camera.",
+        "A business executive giving a presentation, professional attire, office background.",
+        "A news anchor delivering the news, serious expression, studio lighting.",
+        "A teacher explaining a concept, gesturing naturally, classroom setting.",
+        # --- 日常/生活 ---
         "A person having a conversation, natural expressions.",
+        "A person telling a story with animated facial expressions, warm lighting.",
+        "A vlogger talking to the camera, casual style, home background.",
+        "A person sharing their thoughts, relaxed posture, natural smile.",
+        "A person giving a product review, holding the product, enthusiastic expression.",
+        # --- 情感表达 ---
+        "A person speaking with emotion, tears in eyes, soft lighting, close-up shot.",
+        "A person laughing and talking, joyful expression, bright atmosphere.",
+        "A person delivering an important announcement, serious and focused expression.",
+        "A person singing softly, emotional expression, warm ambient lighting.",
+        # --- 教育/知识 ---
+        "A professor lecturing, pointing at notes, academic setting.",
+        "A doctor explaining medical information, professional and reassuring demeanor.",
+        "A chef demonstrating a recipe, talking while cooking, kitchen background.",
+        "A fitness instructor giving exercise tips, energetic and motivating.",
+        # ============================================================
+        # 双人模式 — 多角色对话场景 (NEW)
+        # ============================================================
+        "Two people having a friendly conversation, taking turns speaking, natural interaction.",
+        "A host interviewing a guest, professional studio setting, both facing camera.",
+        "Two colleagues discussing a project, pointing at documents, office environment.",
+        "A parent and child talking, warm family atmosphere, living room setting.",
+        "Two friends catching up over coffee, relaxed body language, cafe background.",
+        "A debate between two people, expressive gestures, formal setting.",
+        # ============================================================
+        # 三人模式 — 小组讨论场景 (NEW)
+        # ============================================================
+        "Three people in a panel discussion, taking turns speaking, professional setting.",
+        "A group meeting with three team members, collaborative atmosphere, office background.",
+        "Three friends having a lively conversation, laughing and gesturing, casual setting.",
+        "A teacher and two students discussing, educational environment, engaged expressions.",
+        # ============================================================
+        # 四人模式 — 多人会议场景 (NEW)
+        # ============================================================
+        "Four people in a business meeting, round table discussion, professional attire.",
+        "A panel of four experts giving their opinions, formal conference setting.",
+        "Four family members having a dinner conversation, warm home atmosphere.",
+        "Four team members brainstorming ideas, whiteboard in background, energetic mood.",
     ],
+}
+
+# ============================================================
+# 负向提示词模板 — 从 talking_avatar_19B.py sample_neg_prompt 提取
+# ============================================================
+# 底层默认负向提示词:
+# "bright tones, overexposed, static, blurred details, subtitles, style,
+#  works, paintings, images, static, overall gray, worst quality, low quality,
+#  JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands,
+#  poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers,
+#  still picture, messy background, three legs, many people in the background,
+#  walking backwards"
+# ============================================================
+
+NEGATIVE_PROMPT_TEMPLATES = {
+    "reference_to_video": [
+        "worst quality, low quality, blurry, distorted, deformed, ugly, bad anatomy, disfigured, poorly drawn, missing limbs, extra limbs, mutation, mutated, extra fingers, fewer fingers, cropped, watermark, signature, text, logo",
+        "static, frozen, still image, painting, drawing, illustration, cartoon, anime, 3d render, CGI, oversaturated, underexposed, overexposed",
+        "JPEG artifacts, compression artifacts, noise, grain, pixelated, low resolution, out of focus",
+    ],
+    "single_shot_extension": [
+        "scene change, discontinuity, jump cut, flickering, inconsistent lighting, inconsistent character, morphing, warping, distortion",
+        "sudden movement, jerky motion, unnatural transition, glitching, artifacting, tearing",
+        "different character, different setting, time jump, seasonal change, weather change without transition",
+    ],
+    "shot_switching_extension": [
+        "poor transition, jarring cut, inconsistent lighting between shots, mismatched color grading, scene discontinuity",
+        "blurry transition, flickering, glitching, artifacting during cut, inconsistent camera angle",
+        "character inconsistency, background mismatch, time discontinuity, lighting mismatch",
+    ],
+    "talking_avatar": [
+        # 底层默认负向提示词 (从 talking_avatar_19B.py 提取)
+        "bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+        # 口型同步相关
+        "mismatched lip sync, out of sync audio, frozen mouth, no mouth movement, exaggerated mouth movement, distorted face during speech",
+        # 画面质量相关
+        "blurred face, pixelated, low resolution, watermark, text overlay, subtitles, captions, frame rate drop, stuttering video",
+    ],
+}
+
+# ============================================================
+# connection_prompt 模板 — 用于数字人姿态一致性
+# 底层通过 CLIP 编码, 与主 prompt 和负向提示词一起输入
+# ============================================================
+CONNECTION_PROMPT_TEMPLATES = {
+    "默认": "a person is talking",
+    "商务演讲": "a professional person giving a presentation, standing confidently",
+    "新闻播报": "a news anchor sitting at a desk, professional posture",
+    "课堂教学": "a teacher standing in front of a class, gesturing naturally",
+    "日常对话": "a person having a casual conversation, relaxed posture",
+    "产品评测": "a person holding and reviewing a product, engaged expression",
+    "情感表达": "a person speaking emotionally, expressive facial movements",
+    "多人对话": "multiple people having a conversation, taking turns speaking",
+    "正式会议": "people in a formal meeting, professional body language",
+    "家庭场景": "family members talking at home, warm and relaxed atmosphere",
 }
 
 # 参数预设
@@ -1769,11 +1921,25 @@ def create_interface():
                         placeholder="描述不希望在视频中出现的元素...",
                     )
 
-                    # 提示词模板
+                    # 提示词模板 (带分类标签)
                     gr.Markdown("#### 📋 提示词模板")
                     prompt_template = gr.Dropdown(
-                        choices=["自定义"] + list(PROMPT_TEMPLATES.get("reference_to_video", [])),
-                        value="自定义", label="选择提示词模板",
+                        choices=["自定义"],
+                        value="自定义", label="📝 正向提示词模板 (根据任务类型动态加载)",
+                    )
+
+                    # 负向提示词模板
+                    gr.Markdown("#### 🚫 负向提示词模板")
+                    negative_prompt_template = gr.Dropdown(
+                        choices=["自定义", "使用底层默认"],
+                        value="自定义", label="选择负向提示词模板",
+                    )
+
+                    # connection_prompt 模板 (仅数字人有效)
+                    gr.Markdown("#### 🔗 姿态一致性提示词模板 (仅数字人模式)")
+                    connection_prompt_template = gr.Dropdown(
+                        choices=list(CONNECTION_PROMPT_TEMPLATES.keys()),
+                        value="默认", label="选择 connection_prompt 模板",
                     )
 
                     # 参数预设
@@ -1881,14 +2047,126 @@ def create_interface():
             }
             return prompts.get(task_key, "")
 
+        def get_categorized_prompt_choices(task_key):
+            """根据任务类型返回带分类标签的提示词选择列表"""
+            templates = PROMPT_TEMPLATES.get(task_key, [])
+            choices = ["自定义"]
+
+            # 数字人模板按角色数量分类
+            if task_key == "talking_avatar":
+                choices.append("--- 单人模式 ---")
+                # 前 22 个是单人模板
+                for t in templates[:22]:
+                    choices.append(t)
+                choices.append("--- 双人对话 ---")
+                for t in templates[22:28]:
+                    choices.append(t)
+                choices.append("--- 三人讨论 ---")
+                for t in templates[28:32]:
+                    choices.append(t)
+                choices.append("--- 四人会议 ---")
+                for t in templates[32:]:
+                    choices.append(t)
+            elif task_key == "reference_to_video":
+                choices.append("--- 人物场景 ---")
+                for t in templates[:6]:
+                    choices.append(t)
+                choices.append("--- 产品展示 ---")
+                for t in templates[6:10]:
+                    choices.append(t)
+                choices.append("--- 风景/城市 ---")
+                for t in templates[10:14]:
+                    choices.append(t)
+                choices.append("--- 电影/艺术 ---")
+                for t in templates[14:]:
+                    choices.append(t)
+            elif task_key == "single_shot_extension":
+                choices.append("--- 自然延续 ---")
+                for t in templates[:3]:
+                    choices.append(t)
+                choices.append("--- 动作推进 ---")
+                for t in templates[3:6]:
+                    choices.append(t)
+                choices.append("--- 氛围变化 ---")
+                for t in templates[6:9]:
+                    choices.append(t)
+                choices.append("--- 镜头运动 ---")
+                for t in templates[9:]:
+                    choices.append(t)
+            elif task_key == "shot_switching_extension":
+                choices.append("--- 官方 5 种前缀 ---")
+                for t in templates[:5]:
+                    choices.append(t)
+                choices.append("--- 推近变体 ---")
+                for t in templates[5:8]:
+                    choices.append(t)
+                choices.append("--- 拉远变体 ---")
+                for t in templates[8:10]:
+                    choices.append(t)
+                choices.append("--- 正反打变体 ---")
+                for t in templates[10:]:
+                    choices.append(t)
+
+            return choices
+
+        def get_negative_prompt_choices(task_key):
+            """返回负向提示词选择列表"""
+            neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(task_key, [])
+            choices = ["自定义", "使用底层默认"]
+            if task_key == "talking_avatar":
+                choices.append("底层默认 (from talking_avatar_19B.py)")
+                choices.append("口型同步相关")
+                choices.append("画面质量相关")
+            elif task_key == "reference_to_video":
+                choices.append("通用质量负向")
+                choices.append("静态/绘画风格负向")
+                choices.append("压缩/噪点负向")
+            elif task_key in ["single_shot_extension", "shot_switching_extension"]:
+                choices.append("场景连续性负向")
+                choices.append("运动/过渡负向")
+                choices.append("一致性负向")
+            return choices
+
         def apply_prompt_template(template, task_key):
-            if template == "自定义":
+            if template == "自定义" or template.startswith("--- "):
                 return ""
             templates = PROMPT_TEMPLATES.get(task_key, [])
             for t in templates:
                 if template in t:
                     return t
             return ""
+
+        def apply_negative_prompt_template(template, task_key):
+            """应用负向提示词模板"""
+            if template == "自定义":
+                return ""
+            if template == "使用底层默认":
+                # 数字人返回底层默认，其他返回空
+                if task_key == "talking_avatar":
+                    return NEGATIVE_PROMPT_TEMPLATES["talking_avatar"][0]
+                return ""
+
+            neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(task_key, [])
+            # 通过选择文本匹配对应的负向提示词
+            choice_map = {
+                "底层默认 (from talking_avatar_19B.py)": 0,
+                "口型同步相关": 1,
+                "画面质量相关": 2,
+                "通用质量负向": 0,
+                "静态/绘画风格负向": 1,
+                "压缩/噪点负向": 2,
+                "场景连续性负向": 0,
+                "运动/过渡负向": 1,
+                "一致性负向": 2,
+            }
+            idx = choice_map.get(template)
+            if idx is not None and idx < len(neg_templates):
+                return neg_templates[idx]
+            return ""
+
+        def apply_connection_prompt_template(template):
+            """应用 connection_prompt 模板"""
+            return CONNECTION_PROMPT_TEMPLATES.get(template, "a person is talking")
 
         def apply_param_preset(preset):
             if preset == "自定义":
@@ -2105,12 +2383,24 @@ def create_interface():
         task_type.change(fn=update_visibility, inputs=[task_type, num_characters],
                         outputs=[video_input_section, ref_img_section, avatar_section, duration])
         task_type.change(fn=set_default_prompt, inputs=[task_type], outputs=[prompt])
+        # 任务切换时动态更新提示词模板选项
+        task_type.change(fn=lambda tk: get_categorized_prompt_choices(task_map.get(tk, "reference_to_video")),
+                        inputs=[task_type], outputs=[prompt_template])
+        # 任务切换时动态更新负向提示词模板选项
+        task_type.change(fn=lambda tk: get_negative_prompt_choices(task_map.get(tk, "reference_to_video")),
+                        inputs=[task_type], outputs=[negative_prompt_template])
         num_characters.change(fn=update_avatar_visibility, inputs=[num_characters],
                              outputs=[avatar_section])
 
         random_seed_btn.click(fn=generate_seed, outputs=[seed])
         prompt_template.change(fn=lambda t, tk: apply_prompt_template(t, task_map.get(tk, "reference_to_video")),
                               inputs=[prompt_template, task_type], outputs=[prompt])
+        # 负向提示词模板选择事件
+        negative_prompt_template.change(fn=lambda t, tk: apply_negative_prompt_template(t, task_map.get(tk, "reference_to_video")),
+                                       inputs=[negative_prompt_template, task_type], outputs=[negative_prompt])
+        # connection_prompt 模板选择事件
+        connection_prompt_template.change(fn=apply_connection_prompt_template,
+                                         inputs=[connection_prompt_template], outputs=[connection_prompt])
         param_preset.change(fn=apply_param_preset, inputs=[param_preset],
                            outputs=[sampling_steps, num_inference_steps, resolution])
 
@@ -2139,6 +2429,11 @@ def create_interface():
         # 初始化
         demo.load(fn=update_task_info, inputs=[task_type], outputs=[task_desc])
         demo.load(fn=update_history, outputs=[history_list])
+        # 初始化提示词模板下拉框
+        demo.load(fn=lambda tk: get_categorized_prompt_choices(task_map.get(tk, "reference_to_video")),
+                 inputs=[task_type], outputs=[prompt_template])
+        demo.load(fn=lambda tk: get_negative_prompt_choices(task_map.get(tk, "reference_to_video")),
+                 inputs=[task_type], outputs=[negative_prompt_template])
 
         # 页脚
         gr.Markdown(
