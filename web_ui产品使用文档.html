@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyReels-V3 增强版 Web 管理界面 使用文档 - 北京晋商网络技术有限公司</title>
+<style>
+  :root {
+    --p0: #dc2626; --p0-bg: #fef2f2;
+    --p1: #ea580c; --p1-bg: #fff7ed;
+    --p2: #ca8a04; --p2-bg: #fefce8;
+    --p3: #2563eb; --p3-bg: #eff6ff;
+    --text: #1e293b; --text-secondary: #64748b;
+    --bg: #f8fafc; --white: #ffffff;
+    --border: #e2e8f0; --accent: #0f172a;
+    --success: #16a34a; --success-bg: #f0fdf4;
+    --premium: #7c3aed; --premium-bg: #f5f3ff;
+    --role-user: #7c3aed; --role-user-bg: #f5f3ff;
+    --role-admin: #0891b2; --role-admin-bg: #ecfeff;
+    --role-dev: #d97706; --role-dev-bg: #fffbeb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  .company-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: white; padding: 12px 0; border-radius: 12px 12px 0 0; display: flex; justify-content: space-between; align-items: center; }
+  .company-header .company-name { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+  .company-header .doc-info { font-size: 12px; opacity: 0.8; }
+  .company-header .doc-info span { margin: 0 8px; }
+  .cover { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #7c3aed 100%); color: white; padding: 80px 40px; text-align: center; border-radius: 0 0 16px 16px; margin-bottom: 40px; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%); animation: pulse 8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .cover h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; position: relative; }
+  .cover .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 30px; position: relative; }
+  .cover-meta { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; position: relative; }
+  .cover-meta span { background: rgba(255,255,255,0.12); padding: 8px 20px; border-radius: 8px; font-size: 14px; backdrop-filter: blur(4px); }
+  .cover-product-icon { width: 80px; height: 80px; background: rgba(255,255,255,0.15); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 36px; position: relative; }
+  .premium-badge { display: inline-block; background: linear-gradient(135deg, #7c3aed, #2563eb); color: white; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; position: relative; }
+  .doc-info-table { background: var(--white); border-radius: 12px; padding: 28px 40px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .doc-info-table table { margin: 0; }
+  .doc-info-table td { padding: 8px 14px; border-bottom: 1px solid #f1f5f9; }
+  .doc-info-table td:first-child { color: var(--text-secondary); font-size: 13px; width: 120px; }
+  .doc-info-table td:last-child { font-weight: 600; font-size: 14px; }
+  .section { background: var(--white); border-radius: 12px; padding: 36px 40px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+  .section h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 10px; }
+  .section h3 { font-size: 17px; font-weight: 600; margin: 24px 0 12px; color: var(--accent); }
+  .section h4 { font-size: 15px; font-weight: 600; margin: 18px 0 8px; color: var(--text-secondary); }
+  .toc { background: var(--white); border-radius: 12px; padding: 32px 40px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .toc h2 { font-size: 18px; margin-bottom: 16px; border: none; padding: 0; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: #2563eb; text-decoration: none; font-size: 15px; }
+  .toc a:hover { text-decoration: underline; }
+  .role-tag { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  .role-user { background: var(--role-user); color: white; }
+  .role-admin { background: var(--role-admin); color: white; }
+  .role-dev { background: var(--role-dev); color: white; }
+  .role-section { border-radius: 10px; padding: 24px; margin: 16px 0; border-left: 4px solid; }
+  .role-section-user { background: var(--role-user-bg); border-color: var(--role-user); }
+  .role-section-admin { background: var(--role-admin-bg); border-color: var(--role-admin); }
+  .role-section-dev { background: var(--role-dev-bg); border-color: var(--role-dev); }
+  table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  table.data-table th { background: #f1f5f9; padding: 12px 16px; text-align: left; font-weight: 600; border: 1px solid var(--border); }
+  table.data-table td { padding: 10px 16px; border: 1px solid var(--border); }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { padding: 16px 20px; border-radius: 8px; margin: 16px 0; border-left: 4px solid; }
+  .callout-info { background: var(--p3-bg); border-color: var(--p3); }
+  .callout-warn { background: var(--p1-bg); border-color: var(--p1); }
+  .callout-success { background: var(--success-bg); border-color: var(--success); }
+  .callout-danger { background: var(--p0-bg); border-color: var(--p0); }
+  .callout-premium { background: var(--premium-bg); border-color: var(--premium); }
+  .callout-title { font-weight: 700; margin-bottom: 4px; }
+  code { background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 16px 0; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+  .feature-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .feature-card h4 { margin-top: 0; color: var(--accent); }
+  .feature-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .step-list { counter-reset: step; list-style: none; padding: 0; }
+  .step-list li { counter-increment: step; padding: 12px 0 12px 50px; position: relative; border-bottom: 1px dashed var(--border); }
+  .step-list li::before { content: counter(step); position: absolute; left: 0; top: 10px; width: 34px; height: 34px; background: var(--p3); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .param-table { font-size: 13px; }
+  .param-table td:first-child { font-weight: 600; width: 160px; }
+  .param-table td:nth-child(2) { width: 100px; color: var(--text-secondary); }
+  .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+  .comparison-col { padding: 20px; border-radius: 10px; border: 1px solid var(--border); }
+  .comparison-col.basic { background: #f8fafc; }
+  .comparison-col.enhanced { background: var(--premium-bg); border-color: var(--premium); }
+  .comparison-col h4 { margin-top: 0; }
+  .comparison-col ul { padding-left: 20px; }
+  .comparison-col li { margin: 4px 0; }
+  .check { color: var(--success); font-weight: 700; }
+  .cross { color: var(--p0); font-weight: 700; }
+  .new-tag { display: inline-block; background: var(--premium); color: white; padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .footer { text-align: center; padding: 30px; color: var(--text-secondary); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 公司页眉 -->
+  <div class="company-header">
+    <div class="company-name">北京晋商网络技术有限公司</div>
+    <div class="doc-info">
+      <span>文档版本: 1.0</span>
+      <span>日期: 2026-06-13</span>
+      <span>状态: 正式发布</span>
+    </div>
+  </div>
+
+  <!-- 封面 -->
+  <div class="cover">
+    <div class="premium-badge">⭐ PREMIUM 增强版</div>
+    <div class="cover-product-icon">🎬</div>
+    <h1>SkyReels-V3 增强版 Web 管理界面</h1>
+    <div class="subtitle">完整参数暴露 · 多角色数字人解锁 · 实时进度监控 · 生成历史管理</div>
+    <div class="cover-meta">
+      <span>📁 入口文件: web_ui.py</span>
+      <span>🔧 基于 Gradio 6.x</span>
+      <span>📡 默认端口: 7861</span>
+    </div>
+  </div>
+
+  <!-- 文档信息 -->
+  <div class="doc-info-table">
+    <table>
+      <tr><td>产品名称</td><td>SkyReels-V3 增强版 Web 管理界面</td></tr>
+      <tr><td>版本</td><td>1.0 (Premium)</td></tr>
+      <tr><td>入口文件</td><td>web_ui.py</td></tr>
+      <tr><td>分支</td><td>premium</td></tr>
+      <tr><td>默认端口</td><td>7861（与原版 app.py 的 7860 区分）</td></tr>
+      <tr><td>框架</td><td>Gradio 6.x</td></tr>
+      <tr><td>新增特性</td><td>完整参数暴露 / 多角色数字人 / 实时日志 / 生成历史 / GPU 监控 / 参数预设</td></tr>
+    </table>
+  </div>
+
+  <!-- 目录 -->
+  <div class="toc">
+    <h2>📑 目录</h2>
+    <ol>
+      <li><a href="#s1">版本对比：原版 vs 增强版</a></li>
+      <li><a href="#s2">系统要求与安装</a>
+        <ol class="toc-sub">
+          <li><a href="#s2-1">硬件要求</a></li>
+          <li><a href="#s2-2">软件环境</a></li>
+          <li><a href="#s2-3">启动端口设置</a></li>
+        </ol>
+      </li>
+      <li><a href="#s3">界面概览</a></li>
+      <li><a href="#s4">核心功能详解</a>
+        <ol class="toc-sub">
+          <li><a href="#s4-1">参考图生成视频</a></li>
+          <li><a href="#s4-2">单镜头视频扩展</a></li>
+          <li><a href="#s4-3">镜头切换扩展</a></li>
+          <li><a href="#s4-4">数字人说话视频（多角色解锁）</a></li>
+        </ol>
+      </li>
+      <li><a href="#s5">🌟 多角色数字人详解 <span class="new-tag">NEW</span></a></li>
+      <li><a href="#s6">高级参数说明</a></li>
+      <li><a href="#s7">参数预设</a></li>
+      <li><a href="#s8">提示词模板</a></li>
+      <li><a href="#s9">实时日志与进度</a></li>
+      <li><a href="#s10">生成历史管理</a></li>
+      <li><a href="#s11">GPU 监控</a></li>
+      <li><a href="#s12">常见问题</a></li>
+    </ol>
+  </div>
+
+  <!-- ==================== 1. 版本对比 ==================== -->
+  <div class="section" id="s1">
+    <h2>📊 1. 版本对比：原版 vs 增强版</h2>
+    <p><code>web_ui.py</code> 是在原版 <code>app.py</code> 基础上的全面增强版本，不修改任何底层源码，通过包装类实现功能扩展。</p>
+
+    <div class="comparison">
+      <div class="comparison-col basic">
+        <h4>📦 原版 (app.py)</h4>
+        <ul>
+          <li>基础 4 种任务模式</li>
+          <li>数字人仅支持 <strong>单人</strong></li>
+          <li>参数固定，不可调节</li>
+          <li>无实时进度条</li>
+          <li>无生成历史记录</li>
+          <li>无 GPU 监控</li>
+          <li>默认端口 7860</li>
+        </ul>
+      </div>
+      <div class="comparison-col enhanced">
+        <h4>⭐ 增强版 (web_ui.py)</h4>
+        <ul>
+          <li><span class="check">✓</span> 全部 4 种任务 + <strong>完整参数暴露</strong></li>
+          <li><span class="check">✓</span> 数字人支持 <strong>1~4 人多角色对话</strong></li>
+          <li><span class="check">✓</span> guidance/shift/steps 等全部可调</li>
+          <li><span class="check">✓</span> 实时进度条 + 日志输出</li>
+          <li><span class="check">✓</span> JSON 索引历史记录（最多 50 条）</li>
+          <li><span class="check">✓</span> 实时 GPU 显存/温度/利用率监控</li>
+          <li><span class="check">✓</span> 默认端口 7861（与原版共存）</li>
+          <li><span class="check">✓</span> 4 档参数预设（快速/平衡/高质量/极致）</li>
+          <li><span class="check">✓</span> 提示词模板快速选择</li>
+          <li><span class="check">✓</span> 负向提示词支持</li>
+          <li><span class="check">✓</span> 自定义模型路径覆盖</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-premium">
+      <div class="callout-title">🔑 架构设计</div>
+      增强版采用<strong>"包装器模式"</strong>，不修改任何 SkyReels-V3 底层 Pipeline 源码。多角色数字人通过 <code>MultiCharacterTalkingAvatarPipeline</code> 包装类实现，与原版 <code>app.py</code> 完全兼容、互不干扰。
+    </div>
+  </div>
+
+  <!-- ==================== 2. 系统要求 ==================== -->
+  <div class="section" id="s2">
+    <h2>🖥️ 2. 系统要求与安装</h2>
+
+    <h3 id="s2-1">2.1 硬件要求</h3>
+    <table class="data-table">
+      <tr><th>组件</th><th>最低要求</th><th>推荐配置</th></tr>
+      <tr><td>CPU</td><td>8 核</td><td>16 核及以上</td></tr>
+      <tr><td>内存</td><td>64GB</td><td>128GB</td></tr>
+      <tr><td>GPU</td><td>NVIDIA RTX 4090 (24GB)</td><td>NVIDIA RTX 5090 (32GB)</td></tr>
+      <tr><td>显存</td><td>24GB（需启用 Low VRAM）</td><td>32GB</td></tr>
+      <tr><td>存储</td><td>180GB SSD</td><td>500GB NVMe SSD</td></tr>
+      <tr><td>模型大小</td><td>约 164GB</td><td>约 164GB</td></tr>
+    </table>
+
+    <h3 id="s2-2">2.2 软件环境</h3>
+    <table class="data-table">
+      <tr><th>组件</th><th>版本</th></tr>
+      <tr><td>操作系统</td><td>Ubuntu 22.04 / CentOS 7+</td></tr>
+      <tr><td>Python</td><td>3.12.3</td></tr>
+      <tr><td>PyTorch</td><td>2.8.0+cu128</td></tr>
+      <tr><td>CUDA</td><td>12.8</td></tr>
+      <tr><td>Gradio</td><td>6.17.3</td></tr>
+      <tr><td>diffusers</td><td>0.34.0</td></tr>
+    </table>
+
+    <h3 id="s2-3">2.3 启动端口设置</h3>
+    <p>增强版默认使用 <strong>端口 7861</strong>，与原版 app.py 的 7860 端口互不冲突，可同时运行。</p>
+
+    <h4>默认端口启动</h4>
+    <pre>source /mnt/g/AI/SkyReels-V3/venv/bin/activate
+cd /mnt/g/AI/SkyReels-V3
+python web_ui.py
+# 访问: http://localhost:7861</pre>
+
+    <h4>自定义端口启动</h4>
+    <pre>python web_ui.py 8888
+# 访问: http://localhost:8888</pre>
+
+    <h4>查看帮助信息</h4>
+    <pre>python web_ui.py --help
+# 输出:
+# usage: web_ui.py [-h] [port]
+# positional arguments:
+#   port        Web 服务端口号 (默认: 7861)</pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">💡 多实例部署</div>
+      原版和增强版可同时运行：<code>python app.py</code>（端口 7860）+ <code>python web_ui.py</code>（端口 7861），互不干扰。
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 端口冲突</div>
+      如果 7861 端口被占用，请指定其他端口：<code>python web_ui.py 9090</code>
+    </div>
+  </div>
+
+  <!-- ==================== 3. 界面概览 ==================== -->
+  <div class="section" id="s3">
+    <h2>🎨 3. 界面概览</h2>
+    <p>增强版界面采用<strong>左右双栏布局</strong>，左侧为控制面板，右侧为输出与监控区域。</p>
+
+    <h3>3.1 页面顶部</h3>
+    <ul>
+      <li><strong>标题</strong>：SkyReels-V3 增强版视频生成平台</li>
+      <li><strong>GPU 检测信息</strong>：自动检测并显示可用 GPU 数量、型号、显存</li>
+    </ul>
+
+    <h3>3.2 左侧控制面板</h3>
+    <table class="data-table">
+      <tr><th>区域</th><th>说明</th></tr>
+      <tr><td>任务类型选择</td><td>Radio 单选：参考图生成视频 / 单镜头扩展 / 镜头切换 / 数字人</td></tr>
+      <tr><td>任务描述</td><td>自动显示当前选中任务的详细说明</td></tr>
+      <tr><td>显卡选择</td><td>Dropdown 下拉选择可用 GPU</td></tr>
+      <tr><td>文字提示词</td><td>3 行文本框，支持手动输入或模板选择</td></tr>
+      <tr><td>视频时长</td><td>Slider 滑块，根据任务类型自动调整范围</td></tr>
+      <tr><td>输出分辨率</td><td>Dropdown：720P / 540P / 480P</td></tr>
+      <tr><td>随机种子</td><td>数字输入 + 🎰 随机种子按钮</td></tr>
+      <tr><td>性能选项</td><td>Offload / Low VRAM 复选框</td></tr>
+      <tr><td>任务输入</td><td>根据任务类型动态切换输入区域</td></tr>
+      <tr><td>高级参数</td><td>可折叠面板，暴露所有底层参数</td></tr>
+      <tr><td>生成按钮</td><td>🚀 开始生成 + ⏹ 取消生成</td></tr>
+    </table>
+
+    <h3>3.3 右侧输出区域</h3>
+    <table class="data-table">
+      <tr><th>区域</th><th>说明</th></tr>
+      <tr><td>视频输出</td><td>生成结果直接播放预览</td></tr>
+      <tr><td>状态消息</td><td>当前任务状态文本</td></tr>
+      <tr><td>实时进度条</td><td>0~100% 进度滑块</td></tr>
+      <tr><td>预计剩余时间</td><td>根据进度估算剩余时间</td></tr>
+      <tr><td>实时运行日志</td><td>深色终端风格，实时滚动更新</td></tr>
+      <tr><td>耗时 / 输出路径</td><td>生成耗时统计 + 文件保存路径</td></tr>
+      <tr><td>GPU 状态监控</td><td>显存占用 / 温度 / 利用率</td></tr>
+      <tr><td>生成历史</td><td>表格展示最近 20 条记录</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== 4. 核心功能 ==================== -->
+  <div class="section" id="s4">
+    <h2>⚙️ 4. 核心功能详解</h2>
+
+    <h3 id="s4-1">4.1 参考图生成视频</h3>
+    <p>输入 1~4 张参考图（人物、物体、背景），结合文字提示生成连贯视频。</p>
+    <table class="data-table param-table">
+      <tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+      <tr><td>参考图</td><td>File / URL</td><td>-</td><td>1~4 张，支持上传或 URL</td></tr>
+      <tr><td>提示词</td><td>Text</td><td>-</td><td>描述场景动作和氛围</td></tr>
+      <tr><td>时长</td><td>Slider</td><td>5 秒</td><td>5~30 秒，步长 5 秒</td></tr>
+      <tr><td>分辨率</td><td>Dropdown</td><td>720P</td><td>720P / 540P / 480P</td></tr>
+      <tr><td>guidance_scale</td><td>Slider</td><td>1.0</td><td>文本引导强度 (CFG)</td></tr>
+      <tr><td>guidance_scale_img</td><td>Slider</td><td>1.0</td><td>图像引导强度（双重 CFG）</td></tr>
+      <tr><td>num_inference_steps</td><td>Slider</td><td>8</td><td>推理步数 1~50</td></tr>
+      <tr><td>max_sequence_length</td><td>Slider</td><td>512</td><td>T5 文本序列长度</td></tr>
+      <tr><td>negative_prompt</td><td>Text</td><td>空</td><td>负向提示词</td></tr>
+    </table>
+
+    <h3 id="s4-2">4.2 单镜头视频扩展</h3>
+    <p>将现有视频无缝延长 5~30 秒，保持运动连贯性和场景一致性。</p>
+    <table class="data-table param-table">
+      <tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+      <tr><td>输入视频</td><td>Video / URL</td><td>-</td><td>待扩展的源视频</td></tr>
+      <tr><td>扩展时长</td><td>Slider</td><td>5 秒</td><td>5~30 秒，步长 5 秒</td></tr>
+      <tr><td>guidance_scale</td><td>Slider</td><td>1.0</td><td>文本引导强度</td></tr>
+      <tr><td>shift</td><td>Slider</td><td>8.0</td><td>时间步变换系数 1.0~20.0</td></tr>
+      <tr><td>num_inference_steps</td><td>Slider</td><td>8</td><td>推理步数</td></tr>
+    </table>
+
+    <h3 id="s4-3">4.3 镜头切换扩展</h3>
+    <p>支持电影级转场效果，限 2~5 秒。</p>
+    <table class="data-table param-table">
+      <tr><th>转场类型</th><th>提示词前缀</th><th>效果</th></tr>
+      <tr><td>推近</td><td><code>[ZOOM_IN_CUT]</code></td><td>镜头推近，聚焦特写</td></tr>
+      <tr><td>拉远</td><td><code>[ZOOM_OUT_CUT]</code></td><td>镜头拉远，展示全景</td></tr>
+      <tr><td>正反打</td><td><code>[REVERSE_SHOT]</code></td><td>切换到对面视角</td></tr>
+      <tr><td>多视角</td><td><code>[MULTI_ANGLE]</code></td><td>多角度展示</td></tr>
+      <tr><td>空镜头</td><td><code>[EMPTY_SHOT]</code></td><td>切换到环境空镜</td></tr>
+    </table>
+
+    <h3 id="s4-4">4.4 数字人说话视频</h3>
+    <p>输入人物肖像和音频，生成逼真的说话视频。增强版<strong>解锁了 1~4 人多角色对话</strong>！</p>
+    <table class="data-table param-table">
+      <tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+      <tr><td>角色数量</td><td>Radio</td><td>1</td><td>1~4 人</td></tr>
+      <tr><td>人物肖像</td><td>Image</td><td>-</td><td>每人一张肖像</td></tr>
+      <tr><td>驱动音频</td><td>Audio</td><td>-</td><td>每人一段音频</td></tr>
+      <tr><td>sampling_steps</td><td>Slider</td><td>4</td><td>采样步数 1~40</td></tr>
+      <tr><td>text_guide_scale</td><td>Slider</td><td>1.0</td><td>文本引导强度</td></tr>
+      <tr><td>audio_guide_scale</td><td>Slider</td><td>1.0</td><td>音频引导强度</td></tr>
+      <tr><td>shift</td><td>Slider</td><td>11.0</td><td>时间步变换</td></tr>
+      <tr><td>motion_frame</td><td>Slider</td><td>5</td><td>运动帧数</td></tr>
+      <tr><td>drop_frame</td><td>Slider</td><td>12</td><td>丢弃帧数</td></tr>
+      <tr><td>frame_num</td><td>Slider</td><td>81</td><td>窗口帧数</td></tr>
+      <tr><td>max_frames_num</td><td>Slider</td><td>5000</td><td>最大帧数</td></tr>
+      <tr><td>connection_prompt</td><td>Text</td><td>a person is talking</td><td>姿态一致性提示词</td></tr>
+      <tr><td>output_fps</td><td>Slider</td><td>25</td><td>输出帧率 15~30</td></tr>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 数字人分辨率限制</div>
+      数字人模式只支持 480P 和 720P。选择 540P 会自动映射为 480P。
+    </div>
+  </div>
+
+  <!-- ==================== 5. 多角色数字人 ==================== -->
+  <div class="section" id="s5">
+    <h2>🌟 5. 多角色数字人详解 <span class="new-tag">NEW</span></h2>
+
+    <div class="callout callout-premium">
+      <div class="callout-title">🔓 核心突破</div>
+      原版 <code>TalkingAvatarPipeline</code> 在 3 处硬编码 <code>raise ValueError("Human number larger than 1 is not supported")</code> 限制了多人使用。增强版通过 <code>MultiCharacterTalkingAvatarPipeline</code> 包装类绕过所有限制，<strong>不修改任何底层源码</strong>。
+    </div>
+
+    <h3>5.1 底层能力</h3>
+    <table class="data-table">
+      <tr><th>层级</th><th>状态</th><th>说明</th></tr>
+      <tr><td>模型架构</td><td>✅ 已支持</td><td><code>transformer_a2v.py</code> 有 <code>human_num</code> 参数</td></tr>
+      <tr><td>音频预处理</td><td>✅ 已支持</td><td><code>audio_prepare_multi_new</code> 支持 person1/person2...</td></tr>
+      <tr><td>Pipeline</td><td>🔓 已解锁</td><td>包装类移除硬编码限制</td></tr>
+      <tr><td>Web 界面</td><td>✅ 已实现</td><td>4 个动态人物面板 + 角色数量选择</td></tr>
+    </table>
+
+    <h3>5.2 使用步骤</h3>
+    <ol class="step-list">
+      <li>在任务类型中选择 <strong>"🗣️ 数字人说话视频"</strong></li>
+      <li>在角色数量中选择 <strong>1~4</strong>（Radio 按钮）</li>
+      <li>展开对应的人物 Accordion 面板</li>
+      <li>为每个人物上传<strong>肖像图片</strong>和<strong>驱动音频</strong></li>
+      <li>调整数字人专属参数（sampling_steps / guide_scale 等）</li>
+      <li>点击 <strong>"🚀 开始生成"</strong></li>
+    </ol>
+
+    <h3>5.3 人物面板</h3>
+    <p>界面提供 4 个 Accordion 折叠面板：</p>
+    <ul>
+      <li><strong>👤 人物 1</strong>：默认展开，必填</li>
+      <li><strong>👤 人物 2</strong>：选择 2 人及以上时展开</li>
+      <li><strong>👤 人物 3</strong>：选择 3 人及以上时展开</li>
+      <li><strong>👤 人物 4</strong>：选择 4 人时展开</li>
+    </ul>
+
+    <h3>5.4 技术原理</h3>
+    <pre>class MultiCharacterTalkingAvatarPipeline:
+    def __init__(self, base_pipeline, max_humans=4):
+        self.base = base_pipeline      # 原始 TalkingAvatarPipeline
+        self.max_humans = max_humans   # 最多 4 人
+
+    def generate_multi(self, portrait_images, audio_files, ...):
+        HUMAN_NUMBER = len(portrait_images)
+        # 动态构建多人 Mask
+        # 调用 transformer_a2v 的 human_num 参数
+        # 使用 audio_prepare_multi_new 处理多人音频</pre>
+
+    <div class="callout callout-success">
+      <div class="callout-title">✅ 兼容性保证</div>
+      包装器模式确保：<code>app.py</code> 中的 <code>TalkingAvatarPipeline</code> 完全不受影响，仍然保持单人限制。两个文件可以共存于同一系统。
+    </div>
+  </div>
+
+  <!-- ==================== 6. 高级参数 ==================== -->
+  <div class="section" id="s6">
+    <h2>🔧 6. 高级参数说明</h2>
+    <p>高级参数面板默认折叠，点击展开。这些参数直接对应 Pipeline 底层 <code>__call__</code> 方法的参数。</p>
+
+    <h3>6.1 参考图 / 视频扩展 高级参数</h3>
+    <table class="data-table param-table">
+      <tr><th>参数</th><th>范围</th><th>默认</th><th>说明</th></tr>
+      <tr><td>guidance_scale</td><td>0.1~10.0</td><td>1.0</td><td>文本 CFG 引导强度，越高越严格遵循提示词</td></tr>
+      <tr><td>guidance_scale_img</td><td>0.1~10.0</td><td>1.0</td><td>图像引导强度（仅参考图模式）</td></tr>
+      <tr><td>num_inference_steps</td><td>1~50</td><td>8</td><td>推理步数，越多质量越高但越慢</td></tr>
+      <tr><td>max_sequence_length</td><td>64~512</td><td>512</td><td>T5 文本编码器最大序列长度</td></tr>
+      <tr><td>shift</td><td>1.0~20.0</td><td>8.0</td><td>时间步变换系数，影响生成平滑度</td></tr>
+      <tr><td>negative_prompt</td><td>Text</td><td>空</td><td>描述不希望在视频中出现的元素</td></tr>
+    </table>
+
+    <h3>6.2 数字人底层参数</h3>
+    <table class="data-table param-table">
+      <tr><th>参数</th><th>范围</th><th>默认</th><th>说明</th></tr>
+      <tr><td>sampling_steps</td><td>1~40</td><td>4</td><td>数字人采样步数</td></tr>
+      <tr><td>text_guide_scale</td><td>0.1~5.0</td><td>1.0</td><td>文本引导强度</td></tr>
+      <tr><td>audio_guide_scale</td><td>0.1~5.0</td><td>1.0</td><td>音频引导强度</td></tr>
+      <tr><td>shift</td><td>1.0~20.0</td><td>11.0</td><td>时间步变换</td></tr>
+      <tr><td>motion_frame</td><td>1~25</td><td>5</td><td>运动帧数，影响动作幅度</td></tr>
+      <tr><td>drop_frame</td><td>1~25</td><td>12</td><td>丢弃帧数</td></tr>
+      <tr><td>frame_num</td><td>17~201</td><td>81</td><td>窗口帧数（步长 8）</td></tr>
+      <tr><td>max_frames_num</td><td>81~5000</td><td>5000</td><td>最大帧数（步长 81）</td></tr>
+      <tr><td>connection_prompt</td><td>Text</td><td>a person is talking</td><td>保持人物姿态一致性的提示词</td></tr>
+      <tr><td>output_fps</td><td>15~30</td><td>25</td><td>输出视频帧率</td></tr>
+    </table>
+
+    <h3>6.3 其他高级选项</h3>
+    <table class="data-table param-table">
+      <tr><th>选项</th><th>说明</th></tr>
+      <tr><td>自定义模型路径</td><td>留空使用默认模型，填写则覆盖</td></tr>
+      <tr><td>启用模型卸载 (Offload)</td><td>降低显存占用，但速度变慢</td></tr>
+      <tr><td>低显存模式 (Low VRAM)</td><td>FP8 量化 + block offload，适合 &lt;24GB 显存</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== 7. 参数预设 ==================== -->
+  <div class="section" id="s7">
+    <h2>⚡ 7. 参数预设</h2>
+    <p>提供 4 档预设，一键调整 sampling_steps、num_inference_steps 和分辨率：</p>
+
+    <table class="data-table">
+      <tr><th>预设</th><th>sampling_steps</th><th>num_inference_steps</th><th>分辨率</th><th>适用场景</th></tr>
+      <tr><td>🏃 快速模式</td><td>1</td><td>4</td><td>480P</td><td>快速预览、调试参数</td></tr>
+      <tr><td>⚖️ 平衡模式</td><td>4</td><td>8</td><td>540P</td><td>日常使用、效率优先</td></tr>
+      <tr><td>🎯 高质量模式</td><td>8</td><td>20</td><td>720P</td><td>正式发布、质量优先</td></tr>
+      <tr><td>💎 极致质量</td><td>15</td><td>50</td><td>720P</td><td>最终成品、不计时间</td></tr>
+    </table>
+
+    <div class="callout callout-info">
+      <div class="callout-title">💡 使用建议</div>
+      先用"快速模式"调试提示词和参数，确认效果后再切换到"高质量模式"或"极致质量"生成最终版本。
+    </div>
+  </div>
+
+  <!-- ==================== 8. 提示词模板 ==================== -->
+  <div class="section" id="s8">
+    <h2>📋 8. 提示词模板</h2>
+    <p>每个任务类型都内置了提示词模板，快速选择即可填充：</p>
+
+    <h3>参考图生成视频</h3>
+    <ul>
+      <li>"描述场景中的动作和氛围，保持参考图中人物/物体的一致性。"</li>
+      <li>"一个年轻人在公园里散步，阳光明媚，树叶随风摇曳。"</li>
+      <li>"产品展示镜头，缓慢旋转，突出产品细节和质感。"</li>
+      <li>"城市夜景延时摄影，车流如织，霓虹闪烁。"</li>
+      <li>"电影质感，慢动作，浅景深，自然光。"</li>
+    </ul>
+
+    <h3>镜头切换扩展</h3>
+    <ul>
+      <li><code>[ZOOM_IN_CUT]</code> 镜头推近，聚焦到人物面部特写</li>
+      <li><code>[ZOOM_OUT_CUT]</code> 镜头拉远，展示全景环境</li>
+      <li><code>[REVERSE_SHOT]</code> 切换到对面视角</li>
+      <li><code>[MULTI_ANGLE]</code> 多角度展示同一场景</li>
+      <li><code>[EMPTY_SHOT]</code> 切换到环境空镜</li>
+    </ul>
+
+    <h3>数字人说话</h3>
+    <ul>
+      <li>"A person is speaking confidently. Use a static shot."</li>
+      <li>"A professional presenter talking to the camera."</li>
+      <li>"A person having a conversation, natural expressions."</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 9. 实时日志 ==================== -->
+  <div class="section" id="s9">
+    <h2>📋 9. 实时日志与进度</h2>
+
+    <h3>9.1 日志系统</h3>
+    <p>增强版实现了三级日志捕获：</p>
+    <ul>
+      <li><strong>GenerationLogger</strong>：Python logging 实时捕获</li>
+      <li><strong>TqdmProgressLogger</strong>：tqdm 进度条每 5% 上报一次</li>
+      <li><strong>RealtimeLogHandler</strong>：队列式日志传递到前端</li>
+    </ul>
+
+    <h3>9.2 日志格式</h3>
+    <pre>[14:23:01] 🚀 开始任务: 参考图生成视频
+[14:23:01] 📦 加载模型: models/SkyReels-V3-Reference2Video
+[14:23:01] 🎲 随机种子: 3847562019
+[14:23:01] 🖥️  使用 GPU: cuda:0 (NVIDIA GeForce RTX 5090 D)
+[14:23:01] 💾 GPU 显存: 31.8GB
+[14:23:02] 📊 高级参数: guidance=1.0, img_guidance=1.0, steps=8, seq_len=512
+[14:23:05] 🔄 生成进度: 25% (2/8)
+[14:23:10] 🔄 生成进度: 50% (4/8)
+[14:23:15] 🔄 生成进度: 75% (6/8)
+[14:23:20] 🔄 生成进度: 100% (8/8)
+[14:23:25] ✅ 生成完成！耗时: 24秒</pre>
+
+    <h3>9.3 进度条</h3>
+    <p>右侧进度条从 0% 到 100% 实时更新：</p>
+    <ul>
+      <li>0% → 初始化</li>
+      <li>15% → Pipeline 加载完成</li>
+      <li>20% → 开始生成</li>
+      <li>20%~90% → 生成中（tqdm 每 5% 更新）</li>
+      <li>90% → 保存视频</li>
+      <li>100% → 完成</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 10. 生成历史 ==================== -->
+  <div class="section" id="s10">
+    <h2>📜 10. 生成历史管理</h2>
+
+    <h3>10.1 功能说明</h3>
+    <ul>
+      <li>每次成功生成自动记录到 JSON 索引文件</li>
+      <li>最多保留 <strong>50 条</strong>历史记录</li>
+      <li>索引文件位置：<code>web_history/.history_index.json</code></li>
+    </ul>
+
+    <h3>10.2 记录内容</h3>
+    <table class="data-table">
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>ID</td><td>自增序号</td></tr>
+      <tr><td>时间</td><td>ISO 格式时间戳</td></tr>
+      <tr><td>任务类型</td><td>reference_to_video / single_shot_extension / shot_switching_extension / talking_avatar</td></tr>
+      <tr><td>提示词</td><td>前 100 字符</td></tr>
+      <tr><td>参数摘要</td><td>关键参数组合</td></tr>
+      <tr><td>种子</td><td>使用的随机种子</td></tr>
+      <tr><td>耗时</td><td>生成耗时（秒）</td></tr>
+    </table>
+
+    <h3>10.3 操作按钮</h3>
+    <ul>
+      <li><strong>🗑 清理历史</strong>：清空所有记录</li>
+      <li><strong>🔄 刷新历史</strong>：重新加载记录表格</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 11. GPU 监控 ==================== -->
+  <div class="section" id="s11">
+    <h2>🖥️ 11. GPU 监控</h2>
+
+    <h3>11.1 监控信息</h3>
+    <ul>
+      <li><strong>显存分配</strong>：已分配 / 总显存（GB）</li>
+      <li><strong>显存保留</strong>：reserved 显存（GB）</li>
+      <li><strong>GPU 温度</strong>：需要安装 pynvml</li>
+      <li><strong>GPU 利用率</strong>：需要安装 pynvml</li>
+    </ul>
+
+    <h3>11.2 显示格式</h3>
+    <pre>GPU0: 18.5/31.8GB | 温度:62°C | 利用率:95% | GPU1: 2.1/31.8GB | 保留:4.3GB</pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">💡 pynvml 可选</div>
+      如果未安装 pynvml，仍会显示显存信息，但温度和利用率数据不可用。安装方法：<code>pip install pynvml</code>
+    </div>
+  </div>
+
+  <!-- ==================== 12. FAQ ==================== -->
+  <div class="section" id="s12">
+    <h2>❓ 12. 常见问题</h2>
+
+    <h3>Q1: 增强版和原版可以同时运行吗？</h3>
+    <p>可以！原版端口 7860，增强版端口 7861，互不冲突。</p>
+
+    <h3>Q2: 多角色数字人最多支持几人？</h3>
+    <p>最多 <strong>4 人</strong>。底层 transformer_a2v 的 human_num 参数支持扩展，但当前界面限制为 4 人。</p>
+
+    <h3>Q3: 修改高级参数会影响稳定性吗？</h3>
+    <p>建议使用默认值或参数预设。如果调整，注意：</p>
+    <ul>
+      <li><code>guidance_scale</code> 过高会导致画面僵硬，建议 0.5~3.0</li>
+      <li><code>shift</code> 影响生成平滑度，视频扩展建议 5.0~12.0，数字人建议 8.0~15.0</li>
+      <li><code>num_inference_steps</code> 超过 30 后收益递减</li>
+    </ul>
+
+    <h3>Q4: 数字人 540P 为什么自动变成 480P？</h3>
+    <p>底层 TalkingAvatarPipeline 只定义了 480P (ASPECT_RATIO_627) 和 720P (ASPECT_RATIO_960) 两个分辨率 bucket，540P 自动映射到最近的 480P。</p>
+
+    <h3>Q5: 生成失败怎么办？</h3>
+    <ul>
+      <li>查看实时日志中的错误信息</li>
+      <li>显存不足 → 启用 Low VRAM 或降低分辨率</li>
+      <li>模型加载失败 → 检查模型路径是否正确</li>
+      <li>音频处理失败 → 检查音频格式（支持 mp3/wav）</li>
+    </ul>
+
+    <h3>Q6: 历史记录保存在哪里？</h3>
+    <p><code>web_history/.history_index.json</code>，可以直接编辑此文件管理记录。</p>
+
+    <h3>Q7: 输出文件保存在哪里？</h3>
+    <p><code>result/</code> 目录下，按任务类型分子目录：</p>
+    <ul>
+      <li><code>result/reference_to_video/</code></li>
+      <li><code>result/single_shot_extension/</code></li>
+      <li><code>result/shot_switching_extension/</code></li>
+      <li><code>result/talking_avatar/</code></li>
+    </ul>
+    <p>文件名格式：<code>{seed}_{YYYY-MM-DD_HH-MM-SS}.mp4</code></p>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <p>SkyReels-V3 增强版 Web 管理界面 · 产品使用文档 v1.0</p>
+    <p>北京晋商网络技术有限公司 · 2026 年 6 月</p>
+  </div>
+</div>
+</body>
+</html>
