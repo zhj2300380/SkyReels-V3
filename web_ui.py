@@ -1921,18 +1921,43 @@ def create_interface():
                         placeholder="描述不希望在视频中出现的元素...",
                     )
 
-                    # 提示词模板 (带分类标签)
+                    # 提示词模板 (所有任务模板预加载，不做动态更新)
                     gr.Markdown("#### 📋 提示词模板")
+                    all_prompt_choices = ["自定义"]
+                    for tk in ["reference_to_video", "single_shot_extension", "shot_switching_extension", "talking_avatar"]:
+                        task_names = {
+                            "reference_to_video": "🖼️ 参考图",
+                            "single_shot_extension": "🎬 单镜头",
+                            "shot_switching_extension": "🎥 镜头切换",
+                            "talking_avatar": "🗣️ 数字人",
+                        }
+                        prefix = task_names[tk]
+                        templates = PROMPT_TEMPLATES.get(tk, [])
+                        all_prompt_choices.append(f"--- {prefix} ---")
+                        for t in templates:
+                            all_prompt_choices.append(f"[{prefix}] {t}")
                     prompt_template = gr.Dropdown(
-                        choices=["自定义"],
-                        value="自定义", label="📝 正向提示词模板 (根据任务类型动态加载)",
+                        choices=all_prompt_choices,
+                        value="自定义", label="📝 正向提示词模板 (带任务前缀)",
                         allow_custom_value=True,
                     )
 
-                    # 负向提示词模板
+                    # 负向提示词模板 (所有任务模板预加载)
                     gr.Markdown("#### 🚫 负向提示词模板")
+                    all_neg_choices = ["自定义", "使用底层默认 (数字人)"]
+                    for tk in ["reference_to_video", "single_shot_extension", "shot_switching_extension", "talking_avatar"]:
+                        task_names = {
+                            "reference_to_video": "🖼️ 参考图",
+                            "single_shot_extension": "🎬 单镜头",
+                            "shot_switching_extension": "🎥 镜头切换",
+                            "talking_avatar": "🗣️ 数字人",
+                        }
+                        prefix = task_names[tk]
+                        neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(tk, [])
+                        for i, nt in enumerate(neg_templates):
+                            all_neg_choices.append(f"[{prefix}] 负向模板 {i+1}")
                     negative_prompt_template = gr.Dropdown(
-                        choices=["自定义", "使用底层默认"],
+                        choices=all_neg_choices,
                         value="自定义", label="选择负向提示词模板",
                         allow_custom_value=True,
                     )
@@ -2129,40 +2154,51 @@ def create_interface():
             return gr.Dropdown(choices=choices, value="自定义")
 
         def apply_prompt_template(template, task_key):
+            """应用正向提示词模板，支持 [任务前缀] 格式"""
             if template == "自定义" or template.startswith("--- "):
                 return ""
-            templates = PROMPT_TEMPLATES.get(task_key, [])
-            for t in templates:
-                if template in t:
-                    return t
-            return ""
+            # 去掉任务前缀 [参考图] / [数字人] 等
+            import re
+            clean = re.sub(r'^\[[^\]]+\]\s*', '', template)
+            # 在所有任务模板中搜索匹配
+            for tk, templates in PROMPT_TEMPLATES.items():
+                for t in templates:
+                    if clean == t or clean in t:
+                        return t
+            return clean if clean else ""
 
         def apply_negative_prompt_template(template, task_key):
-            """应用负向提示词模板"""
+            """应用负向提示词模板，支持 [任务前缀] 格式"""
             if template == "自定义":
                 return ""
-            if template == "使用底层默认":
-                # 数字人返回底层默认，其他返回空
-                if task_key == "talking_avatar":
-                    return NEGATIVE_PROMPT_TEMPLATES["talking_avatar"][0]
-                return ""
-
-            neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(task_key, [])
-            # 通过选择文本匹配对应的负向提示词
+            if template == "使用底层默认 (数字人)":
+                return NEGATIVE_PROMPT_TEMPLATES["talking_avatar"][0]
+            # 解析 [任务前缀] 负向模板 N 格式
+            import re
+            match = re.match(r'^\[[^\]]+\]\s*负向模板\s*(\d+)', template)
+            if match:
+                idx = int(match.group(1)) - 1
+                neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(task_key, [])
+                if idx < len(neg_templates):
+                    return neg_templates[idx]
+            # 兼容旧格式
             choice_map = {
-                "底层默认 (from talking_avatar_19B.py)": 0,
-                "口型同步相关": 1,
-                "画面质量相关": 2,
-                "通用质量负向": 0,
-                "静态/绘画风格负向": 1,
-                "压缩/噪点负向": 2,
-                "场景连续性负向": 0,
-                "运动/过渡负向": 1,
-                "一致性负向": 2,
+                "底层默认 (from talking_avatar_19B.py)": ("talking_avatar", 0),
+                "口型同步相关": ("talking_avatar", 1),
+                "画面质量相关": ("talking_avatar", 2),
+                "通用质量负向": ("reference_to_video", 0),
+                "静态/绘画风格负向": ("reference_to_video", 1),
+                "压缩/噪点负向": ("reference_to_video", 2),
+                "场景连续性负向": ("single_shot_extension", 0),
+                "运动/过渡负向": ("single_shot_extension", 1),
+                "一致性负向": ("single_shot_extension", 2),
             }
-            idx = choice_map.get(template)
-            if idx is not None and idx < len(neg_templates):
-                return neg_templates[idx]
+            mapping = choice_map.get(template)
+            if mapping:
+                tk, idx = mapping
+                neg_templates = NEGATIVE_PROMPT_TEMPLATES.get(tk, [])
+                if idx < len(neg_templates):
+                    return neg_templates[idx]
             return ""
 
         def apply_connection_prompt_template(template):
@@ -2384,12 +2420,7 @@ def create_interface():
         task_type.change(fn=update_visibility, inputs=[task_type, num_characters],
                         outputs=[video_input_section, ref_img_section, avatar_section, duration])
         task_type.change(fn=set_default_prompt, inputs=[task_type], outputs=[prompt])
-        # 任务切换时动态更新提示词模板选项 (返回 gr.Dropdown 对象)
-        task_type.change(fn=lambda tk: update_prompt_template_dropdown(task_map.get(tk, "reference_to_video")),
-                        inputs=[task_type], outputs=[prompt_template])
-        # 任务切换时动态更新负向提示词模板选项 (返回 gr.Dropdown 对象)
-        task_type.change(fn=lambda tk: update_negative_prompt_dropdown(task_map.get(tk, "reference_to_video")),
-                        inputs=[task_type], outputs=[negative_prompt_template])
+        # 提示词模板已预加载所有选项，无需动态更新
         num_characters.change(fn=update_avatar_visibility, inputs=[num_characters],
                              outputs=[avatar_section])
 
@@ -2430,11 +2461,7 @@ def create_interface():
         # 初始化
         demo.load(fn=update_task_info, inputs=[task_type], outputs=[task_desc])
         demo.load(fn=update_history, outputs=[history_list])
-        # 初始化提示词模板下拉框 (返回 gr.Dropdown 对象)
-        demo.load(fn=lambda tk: update_prompt_template_dropdown(task_map.get(tk, "reference_to_video")),
-                 inputs=[task_type], outputs=[prompt_template])
-        demo.load(fn=lambda tk: update_negative_prompt_dropdown(task_map.get(tk, "reference_to_video")),
-                 inputs=[task_type], outputs=[negative_prompt_template])
+        # 提示词模板已预加载，无需动态初始化
 
         # 页脚
         gr.Markdown(
