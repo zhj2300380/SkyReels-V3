@@ -100,9 +100,9 @@
   <div class="company-header">
     <div class="company-name">北京晋商网络技术有限公司</div>
     <div class="doc-info">
-      <span>文档版本: 1.1</span>
+      <span>文档版本: 1.2</span>
       <span>日期: 2026-06-13</span>
-      <span>状态: 提示词模板扩充</span>
+      <span>状态: 修复 Dropdown 动态更新问题</span>
     </div>
   </div>
 
@@ -123,7 +123,7 @@
   <div class="doc-info-table">
     <table>
       <tr><td>产品名称</td><td>SkyReels-V3 增强版 Web 管理界面</td></tr>
-      <tr><td>版本</td><td>1.1 (Premium) — 提示词模板扩充</td></tr>
+      <tr><td>版本</td><td>1.2 (Premium) — 修复 Dropdown 动态更新</td></tr>
       <tr><td>入口文件</td><td>web_ui.py</td></tr>
       <tr><td>分支</td><td>premium</td></tr>
       <tr><td>默认端口</td><td>7861（与原版 app.py 的 7860 区分）</td></tr>
@@ -566,7 +566,7 @@ python web_ui.py
 
     <div class="callout callout-info">
       <div class="callout-title">💡 模板使用技巧</div>
-      <strong>下拉框分类标签</strong>：模板下拉框中包含 <code>---</code> 开头的分类标签（如 "--- 单人模式 ---"），不可选择，仅用于视觉分组。切换任务类型时，模板列表会自动更新为对应任务的分类模板。
+      <strong>任务前缀</strong>：所有模板已预加载到下拉框中，每个模板带有任务前缀标识，如 <code>[参考图]</code>、<code>[数字人]</code>、<code>[单镜头]</code>、<code>[镜头切换]</code>。选择模板时，系统会自动去掉前缀并填充对应的提示词。分类标签 <code>---</code> 不可选择，仅用于视觉分组。
     </div>
   </div>
 
@@ -701,7 +701,7 @@ python web_ui.py
     <p>文件名格式：<code>{seed}_{YYYY-MM-DD_HH-MM-SS}.mp4</code></p>
 
     <h3>Q8: 提示词模板是如何组织的？</h3>
-    <p>模板下拉框中包含 <code>---</code> 开头的分类标签（如 "--- 单人模式 ---"），不可选择，仅用于视觉分组。切换任务类型时，模板列表会自动更新为对应任务的分类模板。</p>
+    <p>所有 74 条正向提示词模板已预加载到下拉框中，每个模板带有任务前缀：<code>[参考图]</code>、<code>[单镜头]</code>、<code>[镜头切换]</code>、<code>[数字人]</code>。选择模板时系统自动去掉前缀并填充提示词。分类标签 <code>---</code> 不可选择，仅用于视觉分组。</p>
     <p>数字人模板按角色数量分类：</p>
     <ul>
       <li><strong>单人模式</strong> (22 条)：商务/专业、日常/生活、情感表达、教育/知识</li>
@@ -711,7 +711,7 @@ python web_ui.py
     </ul>
 
     <h3>Q9: 负向提示词模板和 connection_prompt 模板有什么区别？</h3>
-    <p><strong>负向提示词</strong>描述不希望在视频中出现的元素，所有任务类型都有对应的负向模板。选择"使用底层默认"时，数字人会使用 <code>talking_avatar_19B.py</code> 中定义的完整负向提示词。</p>
+    <p><strong>负向提示词</strong>描述不希望在视频中出现的元素，所有任务类型都有对应的负向模板。选择"使用底层默认 (数字人)"时，会使用 <code>talking_avatar_19B.py</code> 中定义的完整负向提示词。其他负向模板带有任务前缀，如 <code>[参考图] 负向模板 1</code>。</p>
     <p><strong>connection_prompt</strong> 仅用于数字人模式，通过 CLIP 编码与主 prompt 一起输入，用于保持人物姿态一致性。底层默认值为 <code>a person is talking</code>。</p>
 
     <h3>Q10: 数字人提示词为什么是英文的？</h3>
@@ -720,7 +720,7 @@ python web_ui.py
 
   <!-- 页脚 -->
   <div class="footer">
-    <p>SkyReels-V3 增强版 Web 管理界面 · 产品使用文档 v1.1</p>
+    <p>SkyReels-V3 增强版 Web 管理界面 · 产品使用文档 v1.2</p>
     <p>北京晋商网络技术有限公司 · 2026 年 6 月</p>
   </div>
 </div>
