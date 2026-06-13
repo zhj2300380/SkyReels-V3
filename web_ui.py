@@ -1926,6 +1926,7 @@ def create_interface():
                     prompt_template = gr.Dropdown(
                         choices=["自定义"],
                         value="自定义", label="📝 正向提示词模板 (根据任务类型动态加载)",
+                        allow_custom_value=True,
                     )
 
                     # 负向提示词模板
@@ -1933,6 +1934,7 @@ def create_interface():
                     negative_prompt_template = gr.Dropdown(
                         choices=["自定义", "使用底层默认"],
                         value="自定义", label="选择负向提示词模板",
+                        allow_custom_value=True,
                     )
 
                     # connection_prompt 模板 (仅数字人有效)
@@ -1940,6 +1942,7 @@ def create_interface():
                     connection_prompt_template = gr.Dropdown(
                         choices=list(CONNECTION_PROMPT_TEMPLATES.keys()),
                         value="默认", label="选择 connection_prompt 模板",
+                        allow_custom_value=True,
                     )
 
                     # 参数预设
