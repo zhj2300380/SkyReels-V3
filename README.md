@@ -5,12 +5,13 @@
 <h1 align="center">SkyReels V3: Multimodal Video Generation Model</h1> 
 
 <p align="center">
-👋 <a href="https://huggingface.co/spaces/Skywork/SkyReels-V3" target="_blank">Playground</a> . 🔧 <a href="https://www.apifree.ai/explore" target="_blank">API Platform</a> · 🤗 <a href="https://huggingface.co/collections/Skywork/skyreels-v3" target="_blank">Hugging Face</a> · 🤖 <a href="https://www.modelscope.cn/collections/Skywork/SkyReels-V3" target="_blank">ModelScope</a> · 📑 <a href="https://arxiv.org/abs/2601.17323">Technical Report</a>
+👋 <a href="https://huggingface.co/spaces/Skywork/SkyReels-V3" target="_blank">Playground</a> · 🖥️ <a href="#web-interface" target="_self">Web Interface</a> · 🔧 <a href="https://www.apifree.ai/explore" target="_blank">API Platform</a> · 🤗 <a href="https://huggingface.co/collections/Skywork/skyreels-v3" target="_blank">Hugging Face</a> · 🤖 <a href="https://www.modelscope.cn/collections/Skywork/SkyReels-V3" target="_blank">ModelScope</a> · 📑 <a href="https://arxiv.org/abs/2601.17323">Technical Report</a>
 
 ---
 Welcome to the **SkyReels V3** repository! This is the official release of our flagship video generation model, built upon a unified **multimodal in-context learning framework**. SkyReels V3 natively supports three core generative capabilities: **1) multi-subject video generation from reference images**, **2) video generation guided by audio**, and **3) video-to-video generation**.
 
 ## 🔥🔥🔥 News!!
+* Jun 16, 2026: 🎉 We release Gradio-based Web interfaces (`app.py` and `web_ui.py`) for easier visual interaction, including multi-character talking avatar support.
 * Jan 29, 2026: 🎉 We launched the API for the SkyReels-V3 models on the [apifree.ai](https://www.apifree.ai/explore).
 * Jan 29, 2026: 🎉 We release the inference code and model weights of [SkyReels-V3](https://github.com/SkyworkAI/SkyReels-V3).
 * Jun 1, 2025: 🎉 We published the technical report, [SkyReels-Audio: Omni Audio-Conditioned Talking Portraits in Video Diffusion Transformers](https://arxiv.org/pdf/2506.00830).
@@ -154,6 +155,76 @@ Example:
 ```bash
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True" && python3 generate_video.py --low_vram --resolution 540P ...
 ```
+
+---
+
+### 🖥️ Web Interface
+
+For a more convenient visual experience, SkyReels-V3 provides two Gradio-based Web interfaces. Both support all four task types with real-time log output and progress monitoring.
+
+#### Quick Start
+
+```bash
+# Basic Web Interface (Single-GPU optimized, Chinese UI)
+python app.py
+# Access: http://localhost:7860
+
+# Enhanced Web Interface (Full parameters, multi-character avatar unlocked)
+python web_ui.py
+# Access: http://localhost:7861
+```
+
+#### Interface Comparison
+
+| Feature | `app.py` (Basic) | `web_ui.py` (Enhanced) |
+| :--- | :--- | :--- |
+| **Port** | 7860 | 7861 |
+| **Language** | Chinese UI | Chinese UI |
+| **Task Types** | All 4 tasks | All 4 tasks |
+| **Prompt Templates** | Basic | 74+ templates (positive, negative, connection) |
+| **Multi-Character Avatar** | Single person only | ✅ Unlocked (2-4 people dialog) |
+| **Parameter Exposure** | Essential params | Full params (seed, guidance, steps, etc.) |
+| **History Management** | Basic | ✅ Session history with replay |
+| **GPU Selection** | Auto-detect | Manual GPU selection |
+| **Use Case** | Quick start, simple tasks | Professional, fine-tuned control |
+
+#### Supported Tasks
+
+Both interfaces support the following four task types:
+
+| Task | Description | Duration |
+| :--- | :--- | :--- |
+| 🖼️ **Reference to Video** | Generate video from 1-4 reference images + text prompt | 5s |
+| 🎬 **Single-shot Extension** | Extend existing video seamlessly (5s → 30s) | 5-30s |
+| 🎥 **Shot Switching Extension** | Cinematic transitions (Cut-In, Cut-Out, Reverse Shot, etc.) | 5s |
+| 🗣️ **Talking Avatar** | Generate talking video from portrait + audio | ≤200s |
+
+#### Enhanced Interface Highlights
+
+The `web_ui.py` enhanced interface includes:
+
+- **74+ Prompt Templates**: Pre-built templates for various scenarios (cinematic, portrait, product, etc.)
+- **Negative Prompts**: Fine-tune generation quality with negative prompt support
+- **Connection Prompts**: Maintain pose consistency for talking avatars
+- **Multi-Character Dialog**: Support 2-4 people conversations with separate audio tracks
+- **Session History**: Browse, replay, and manage previous generation sessions
+- **Real-time Logging**: Live progress and log output during generation
+
+#### Command Line Arguments
+
+```bash
+# Custom port
+python app.py 7862
+python web_ui.py 7863
+
+# Both interfaces bind to 0.0.0.0 by default (accessible from network)
+```
+
+> 💡 **Notes:**
+> * Both interfaces are optimized for **single-GPU** use. Multi-GPU inference should use `generate_video.py` with `--use_usp`.
+> * Models are auto-downloaded from Hugging Face on first run. To use local models, specify the path in the interface.
+> * Generated videos are saved in the `result/` directory, organized by task type.
+> * The enhanced interface (`web_ui.py`) stores session history in `web_history/`.
 
 
 ## Introduction of SkyReels-V3
