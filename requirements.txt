@@ -8,6 +8,7 @@ tokenizers==0.21.4
 accelerate==1.8.1
 tqdm==4.67.1
 ftfy==6.3.1
+imageio==2.37.0
 imageio-ffmpeg==0.5.1
 flash_attn==2.7.4.post1
 numpy==1.26.4
@@ -20,3 +21,5 @@ moviepy==2.2.1
 omegaconf==2.3.0
 kornia
 torchao==0.10.0
+gradio==6.17.3
+Pillow==11.1.0
